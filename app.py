@@ -62,13 +62,24 @@ def intake_detail(intake_id):
     db = SessionLocal()
     try:
         intake = db.get(Intake, intake_id)
+        if intake is None:
+            return render_template("404.html"), 404
+
+        claimant = intake.claimant
+        defendant = intake.defendant
+        claimant_policies = claimant.insurance_policies if claimant else []
+        defendant_policies = defendant.insurance_policies if defendant else []
     finally:
         db.close()
 
-    if intake is None:
-        return render_template("404.html"), 404
-
-    return render_template("intake_detail.html", intake=intake)
+    return render_template(
+        "intake_detail.html",
+        intake=intake,
+        claimant=claimant,
+        defendant=defendant,
+        claimant_policies=claimant_policies,
+        defendant_policies=defendant_policies,
+    )
 
 
 @app.route("/intakes/<int:intake_id>/process", methods=["POST"])

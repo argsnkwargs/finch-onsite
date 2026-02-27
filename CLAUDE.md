@@ -12,14 +12,14 @@ A demo web app for a personal injury law firm. It accepts raw intake transcripti
 ## Project structure
 ```
 app.py               # Flask app, all routes
-models.py            # Intake SQLAlchemy model
+models.py            # Party, InsurancePolicy, Intake SQLAlchemy models
 database.py          # SQLite engine, SessionLocal, init_db()
-openai_service.py    # extract_intake_data() — stubbed, returns None for all fields
+openai_service.py    # extract_intake_data() — real OpenAI call, logs response, returns None for all fields
 templates/
   base.html          # Layout shell (nav: "Upload Intakes" button + flash messages)
-  index.html         # List all intakes
+  index.html         # List all intakes (View + Process buttons per row)
   new_intake.html    # Form to paste single transcription (not linked in nav)
-  intake_detail.html # View one intake + structured fields
+  intake_detail.html # 5 cards: Intake, Claimant, Defendant, Insurance, Raw Transcription
   upload_intakes.html # Bulk upload form (file or paste)
 static/style.css     # Minimal styling
 requirements.txt

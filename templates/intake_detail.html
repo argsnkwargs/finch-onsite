@@ -11,6 +11,66 @@
 <div class="detail-layout">
 
   <section class="card">
+    <h2>Intake</h2>
+    <dl class="field-list">
+      <div class="field-row"><dt>ID</dt><dd>{{ intake.id }}</dd></div>
+      <div class="field-row"><dt>Status</dt><dd>{{ intake.status | capitalize }}</dd></div>
+      <div class="field-row"><dt>Created At</dt><dd>{{ intake.created_at.strftime('%B %d, %Y at %I:%M %p') }}</dd></div>
+      <div class="field-row"><dt>Claimant ID</dt><dd>{{ intake.claimant_id or '—' }}</dd></div>
+      <div class="field-row"><dt>Defendant ID</dt><dd>{{ intake.defendant_id or '—' }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Claimant</h2>
+    {% if claimant %}
+    <dl class="field-list">
+      <div class="field-row"><dt>First Name</dt><dd>{{ claimant.first_name or '—' }}</dd></div>
+      <div class="field-row"><dt>Last Name</dt><dd>{{ claimant.last_name or '—' }}</dd></div>
+      <div class="field-row"><dt>Phone</dt><dd>{{ claimant.phone or '—' }}</dd></div>
+      <div class="field-row"><dt>Address</dt><dd>{{ claimant.address or '—' }}</dd></div>
+      <div class="field-row"><dt>Occupation</dt><dd>{{ claimant.occupation or '—' }}</dd></div>
+    </dl>
+    {% else %}
+    <p class="empty-note">Not yet identified.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Defendant</h2>
+    {% if defendant %}
+    <dl class="field-list">
+      <div class="field-row"><dt>First Name</dt><dd>{{ defendant.first_name or '—' }}</dd></div>
+      <div class="field-row"><dt>Last Name</dt><dd>{{ defendant.last_name or '—' }}</dd></div>
+      <div class="field-row"><dt>Phone</dt><dd>{{ defendant.phone or '—' }}</dd></div>
+      <div class="field-row"><dt>Address</dt><dd>{{ defendant.address or '—' }}</dd></div>
+      <div class="field-row"><dt>Occupation</dt><dd>{{ defendant.occupation or '—' }}</dd></div>
+    </dl>
+    {% else %}
+    <p class="empty-note">Not yet identified.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Insurance</h2>
+    {% set all_policies = claimant_policies + defendant_policies %}
+    {% if all_policies %}
+      {% for policy in all_policies %}
+      <dl class="field-list">
+        <div class="field-row"><dt>Carrier</dt><dd>{{ policy.carrier or '—' }}</dd></div>
+        <div class="field-row"><dt>Policy #</dt><dd>{{ policy.policy_number or '—' }}</dd></div>
+        <div class="field-row"><dt>Coverage Type</dt><dd>{{ policy.coverage_type or '—' }}</dd></div>
+        <div class="field-row"><dt>Coverage Limit</dt><dd>{{ policy.coverage_limit or '—' }}</dd></div>
+        <div class="field-row"><dt>Party ID</dt><dd>{{ policy.party_id or '—' }}</dd></div>
+      </dl>
+      {% if not loop.last %}<hr>{% endif %}
+      {% endfor %}
+    {% else %}
+    <p class="empty-note">No insurance policies on file.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
     <h2>Raw Transcription</h2>
     <pre class="transcription-text">{{ intake.raw_transcription }}</pre>
   </section>
