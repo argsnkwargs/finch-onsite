@@ -51,12 +51,23 @@ setup.sh             # Creates venv and installs deps
 - "View" does NOT call OpenAI
 
 ## Data model
-**`intakes` table**
-- `id` — integer PK
-- `raw_transcription` — text (pasted intake transcript)
-- `created_at` — datetime
 
-Structured fields are NOT stored — extracted on-the-fly by `openai_service.extract_intake_data()` on each detail page load.
+**`parties`**
+- `id` — integer PK
+- `first_name`, `last_name`, `phone`, `address`, `occupation` — varchar
+
+**`insurance_policies`**
+- `id` — integer PK
+- `carrier`, `policy_number`, `coverage_type`, `coverage_limit` — varchar
+- `party_id` — FK → `parties.id`
+
+**`intakes`**
+- `id` — integer PK
+- `raw_transcription` — text
+- `status` — varchar, default `pending` (`pending` | `approved` | `rejected`)
+- `created_at` — datetime
+- `claimant_id` — FK → `parties.id`
+- `defendant_id` — FK → `parties.id`
 
 ## Running locally
 ```bash
