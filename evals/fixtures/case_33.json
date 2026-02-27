@@ -1,0 +1,56 @@
+{
+  "intake_id": 33,
+  "input": "Intake Specialist: Hi there! This is Brenda from Morgan & Associates. How can I assist you today?\nCaller: Uh, hi, Brenda. I, um, I wanted to talk about an accident I had, like\u2026 a while ago. It was, um, in September of 2021?\nIntake Specialist: Of course! I\u2019m here to help. So, can you tell me a bit more about what happened during that incident?\nCaller: Yeah, um, I was using this, uh, kitchen appliance\u2014like a blender or something\u2014and it, um, just exploded while I was, uh, blending. I got really hurt.\nIntake Specialist: Oh no! That sounds really scary. Can you tell me more about what kind of injuries you sustained?\nCaller: Um, yeah. I got some pretty bad cuts on my hands and, like, my face too. I had to go to the hospital, and they, um, stitched me up. It was, like, really painful, you know?\nIntake Specialist: I can imagine that must have been very painful and traumatic. Did you have to miss work because of the injuries?\nCaller: Yeah, I had to take, um, about two weeks off. I work in, like, a restaurant, so it was tough. I, um, couldn\u2019t really do anything with my hands for a while.\nIntake Specialist: That sounds really challenging. I\u2019m sorry to hear that. Now, regarding the blender, do you know if it was a specific brand or model? And, um, was it new or used when you bought it?\nCaller: Uh, I think it was a brand called, um, BlendPro? Yeah, I got it brand new from a store. I still have the receipt somewhere, I think.\nIntake Specialist: Great, having the receipt will help. Did you report the incident to the store where you purchased it or to the manufacturer?\nCaller: Um, I called the store, but they were, like, not very helpful. They just said it was my fault or something, which, um, didn\u2019t make sense. I didn\u2019t do anything wrong!\nIntake Specialist: I understand how frustrating that can be. It\u2019s important to feel heard, especially after something so serious. So, when the blender malfunctioned, was there any kind of warning or label that said how to use it safely?\nCaller: Not really, no. I mean, it had the usual, um, safety instructions, but it didn\u2019t say anything about, uh, this could happen or whatever. It just\u2026 exploded out of nowhere.\nIntake Specialist: Wow, that\u2019s concerning. It sounds like there might be a case for a product defect. Have you, um, kept any photos or documentation from the incident or your injuries?\nCaller: Yeah, I took some pictures of my hands and the, um, blender afterward. It was, like, a mess. I can send those to you if you need them.\nIntake Specialist: Definitely! Those photos will be helpful. Now, about insurance\u2014did you happen to exchange any information with the store or the manufacturer regarding liability?\nCaller: Um, I didn\u2019t get any insurance info from them. They just kinda brushed me off, you know? I don\u2019t think they want to take responsibility.\nIntake Specialist: I understand that can be really frustrating. It\u2019s good to know you tried reaching out. Do you happen to know if the manufacturer has liability insurance for situations like this?\nCaller: I, um, have no idea. I just assumed they would, you know? I didn't really think about that at the time.\nIntake Specialist: That\u2019s understandable. It can be overwhelming after such an incident. Now, have you spoken to any other attorneys about this case, or are you currently working with someone?\nCaller: No, I haven\u2019t talked to anyone else. I, um, wasn\u2019t sure if I needed a lawyer or what to do next.\nIntake Specialist: That\u2019s perfectly okay; we\u2019re here to help you figure all that out. So, just to summarize, you had an accident with a new BlendPro blender in September 2021, which caused significant injuries requiring hospital treatment and time off work. You\u2019ve got photos of the injuries and the blender itself, and you haven\u2019t spoken to any other attorneys. Is that correct?\nCaller: Um, yeah, that\u2019s right.\nIntake Specialist: Thank you for clarifying that! I\u2019ll pass this information along to one of our attorneys who will review everything and reach out to you shortly. Is there a good number for them to contact you?\nCaller: Yeah, you can reach me at 555-123-4567.\nIntake Specialist: Great! I\u2019ll make sure they have that number. Before we wrap up, do you have any other questions or concerns you\u2019d like to discuss?\nCaller: Uh, I don\u2019t think so. I\u2019m just, like, really nervous about all of this.\nIntake Specialist: That\u2019s completely understandable. It\u2019s a lot to take in, but you\u2019re taking the right steps by reaching out. We\u2019ll be in touch soon, and we\u2019ll help you through the process. Thank you for sharing your story with me today!\nCaller: Thank you, Brenda. I appreciate it.\nIntake Specialist: You\u2019re welcome! Take care, and we\u2019ll talk soon. Bye!\nCaller: Bye!",
+  "expected": {
+    "summary": "The claimant experienced an accident with a new BlendPro blender that exploded while in use. The store and manufacturer have been unhelpful in taking responsibility for the malfunction. The claimant sustained significant injuries requiring hospital treatment and time off work.",
+    "claimant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": "555-123-4567",
+      "address": null,
+      "occupation": "Restaurants",
+      "citation": "Caller: Yeah, I had to take, um, about two weeks off. I work in, like, a restaurant, so it was tough."
+    },
+    "claimant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "defendant": {
+      "first_name": null,
+      "last_name": "BlendPro",
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: Uh, I think it was a brand called, um, BlendPro? Yeah, I got it brand new from a store."
+    },
+    "defendant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "injuries": [
+      {
+        "severity": "severe",
+        "injury_type": "cuts",
+        "body_part": "hands and face",
+        "citation": "Caller: Um, yeah. I got some pretty bad cuts on my hands and, like, my face too."
+      }
+    ],
+    "treatments": [
+      {
+        "procedures_performed": "stitches",
+        "date": null,
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": null,
+        "doctor_name": null,
+        "citation": "Caller: I had to go to the hospital, and they, um, stitched me up."
+      }
+    ]
+  }
+}

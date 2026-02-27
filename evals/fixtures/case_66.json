@@ -1,0 +1,56 @@
+{
+  "intake_id": 66,
+  "input": "Intake Specialist: Hi there! Thank you for calling Morgan & Associates. My name is Diana. How can I help you today?\nCaller: Hi, um, I\u2019m calling about an incident that happened back in January.\nIntake Specialist: Of course! I'm here to listen. Can you tell me what happened?\nCaller: Yeah, so, um, I was at this bar in Chicago, right? It was, like, really crowded, and I slipped on some spilled drink on the floor.\nIntake Specialist: Oh no, that sounds really painful! I'm sorry to hear that. When exactly did this happen?\nCaller: It was, um, January 31st.\nIntake Specialist: Got it. And can you tell me a bit more about the bar? Was it a chain or a local place?\nCaller: It's a local bar, I think it\u2019s called... uh, The Green Lantern? Something like that.\nIntake Specialist: The Green Lantern, okay. And was there any staff around when you slipped? Did anyone see it happen?\nCaller: Yeah, there were a couple of people, and I think a bartender was nearby. They kinda rushed over after I fell.\nIntake Specialist: That\u2019s helpful to know. Did you happen to speak with the staff or the manager about it afterward?\nCaller: Yeah, I talked to the manager. He seemed, like, kinda worried and took my information, but I don\u2019t think he offered any assistance or anything.\nIntake Specialist: I see. And did you get any medical attention after the incident?\nCaller: Yes, I went to the emergency room later that night because my back was killing me. They said I had a sprain and prescribed some painkillers.\nIntake Specialist: That sounds really uncomfortable. Have you had any follow-up appointments or treatments since that first visit?\nCaller: Yeah, I\u2019ve gone to a chiropractor a few times since then. The pain has, like, gotten a bit better, but it still hurts sometimes.\nIntake Specialist: I\u2019m glad to hear it\u2019s improved a little, but I can imagine it\u2019s frustrating. Just to clarify, did you miss any work because of this?\nCaller: Yeah, I missed about two weeks. I work in retail, so it\u2019s been tough with the hours and all.\nIntake Specialist: That must have been stressful. Have you been able to keep track of your medical bills and any lost wages?\nCaller: Yes, I have all the bills. It\u2019s, like, a pretty big amount, but I haven\u2019t added it all up yet.\nIntake Specialist: That\u2019s understandable. It can be a lot to manage when you\u2019re dealing with an injury. Now, do you know if the bar has insurance that might cover incidents like this?\nCaller: I think they do. The manager mentioned something about insurance, but I didn\u2019t catch the details.\nIntake Specialist: Okay, that\u2019s good to know. Did you exchange any insurance information with them?\nCaller: No, I didn\u2019t get any info. I was just focused on my injury at the time.\nIntake Specialist: That\u2019s completely understandable. Now, we do like to gather a little more information to help us assess your situation. Have you had any other legal issues or representation related to this incident or any other matters?\nCaller: Um, no. I\u2019ve never really dealt with anything like this before, but I did get in trouble a few years ago for, like, a DUI.\nIntake Specialist: I appreciate your honesty. It\u2019s important for us to know these details. And just to confirm, you don\u2019t currently have another attorney representing you for this incident, right?\nCaller: No, I don\u2019t.\nIntake Specialist: Great, thank you for clarifying that. It sounds like there are significant injuries and some potential coverage from the bar\u2019s insurance. I\u2019ll make sure to pass all this information along to one of our attorneys for a more thorough review.\nCaller: Okay, that sounds good.\nIntake Specialist: Before we wrap up, is there anything else you\u2019d like to share or any questions you have for me?\nCaller: Um, just wondering how this whole process works? I\u2019ve never been through anything like this.\nIntake Specialist: That\u2019s a great question! So, once I pass your information to an attorney, they will review everything and get back to you with their thoughts. If they believe you have a case, we can discuss the next steps. And just so you know, we work on a contingency fee basis, so you won\u2019t owe anything unless we recover compensation for you.\nCaller: Okay, that makes sense.\nIntake Specialist: Perfect! So just to summarize, you slipped at The Green Lantern bar in Chicago on January 31st, you received medical treatment for a back injury, and you\u2019ve missed some work. You spoke with the manager but didn\u2019t exchange insurance information. You don\u2019t currently have another attorney, and you\u2019ve had some prior legal issues.\nCaller: Yeah, that\u2019s all correct.\nIntake Specialist: Great! I\u2019ll pass this information along to an attorney, and they will reach out to you soon. Thank you for calling, and take care of yourself!\nCaller: Thanks, Diana! I appreciate your help.\nIntake Specialist: You\u2019re welcome! Have a good day!",
+  "expected": {
+    "summary": "The claimant slipped on a spilled drink at The Green Lantern bar in Chicago on January 31st. The bar staff, including the manager, were present but did not provide assistance. As a result, the claimant suffered a back sprain requiring medical attention and missed two weeks of work.",
+    "claimant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": "retail",
+      "citation": "Caller: Yeah, I missed about two weeks. I work in retail, so it\u2019s been tough with the hours and all."
+    },
+    "claimant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "defendant": {
+      "first_name": null,
+      "last_name": "manager",
+      "phone": null,
+      "address": "The Green Lantern bar, Chicago",
+      "occupation": null,
+      "citation": "Caller: I talked to the manager. He seemed, like, kinda worried and took my information, but I don\u2019t think he offered any assistance or anything."
+    },
+    "defendant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": "Caller: I think they do. The manager mentioned something about insurance, but I didn\u2019t catch the details."
+    },
+    "injuries": [
+      {
+        "severity": "moderate",
+        "injury_type": "sprain",
+        "body_part": "back",
+        "citation": "Caller: Yes, I went to the emergency room later that night because my back was killing me. They said I had a sprain and prescribed some painkillers."
+      }
+    ],
+    "treatments": [
+      {
+        "procedures_performed": "emergency room visit, chiropractic treatments",
+        "date": "2023-01-31",
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": null,
+        "doctor_name": null,
+        "citation": "Caller: Yes, I went to the emergency room later that night because my back was killing me. They said I had a sprain and prescribed some painkillers. Caller: Yeah, I\u2019ve gone to a chiropractor a few times since then."
+      }
+    ]
+  }
+}

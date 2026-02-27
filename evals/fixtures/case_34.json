@@ -1,0 +1,56 @@
+{
+  "intake_id": 34,
+  "input": "Intake Specialist: Hi there! Thank you for calling Morgan & Associates. This is Brenda. How can I assist you today?\nCaller: Uh, hi Brenda. I, um, I need help with a dog bite case.\nIntake Specialist: I'm so sorry to hear that. That sounds really distressing. Can you tell me a bit more about what happened?\nCaller: Yeah, so, um, it was on July 7th, 2021, in Atlanta. I was, um, at a friend's house, and their dog just, like, came out of nowhere and bit me.\nIntake Specialist: Oh no, that sounds really scary! I hope you\u2019re okay. Can you tell me more about the dog? What breed was it, and do you know if it had a history of biting or aggression?\nCaller: It was, um, a pit bull. I don\u2019t think it had bitten anyone before. I mean, I\u2019ve been around the dog before, and it seemed fine. But, um, this time it just, like, snapped.\nIntake Specialist: That must have been quite shocking. Were you injured? Can you describe the injuries you sustained?\nCaller: Yeah, I, uh, had to go to the hospital. They stitched up my arm. I mean, it was pretty deep. And now I have this, like, nasty scar. It\u2019s, um, really painful too.\nIntake Specialist: I\u2019m really sorry to hear that you went through such a painful experience. Did you receive any follow-up treatment after the hospital visit?\nCaller: Um, yeah, I had to go to physical therapy for a few months because my arm, like, wouldn\u2019t move properly. It, uh, still hurts sometimes.\nIntake Specialist: That sounds really tough. I appreciate you sharing that with me. Now, regarding the dog, did you happen to get any information from the owner, like their insurance details?\nCaller: Um, yeah, I think they had insurance. I got the name of the company, but I can't remember it right now. I just, like, wrote it down somewhere.\nIntake Specialist: No problem! It happens. If you can find that information later, it would be helpful. Did you exchange contact information with the dog owner?\nCaller: Yeah, I did. They were, um, really apologetic and stuff. But I don\u2019t know if they, like, reported it to their insurance or whatever.\nIntake Specialist: I understand. It\u2019s good that you have their information. Now, do you know if the owner was renting or if they own the home?\nCaller: Uh, they own the house, I think. I\u2019m pretty sure they mentioned it while we were, um, talking after the bite.\nIntake Specialist: Great! That\u2019s useful to know. Now, I also need to ask if you have any pre-existing injuries that might be relevant to this situation.\nCaller: Um, no, not really. I... I mean, I had some minor stuff when I was a kid, but nothing that, like, affected my arm or anything.\nIntake Specialist: Thank you for clarifying that. It\u2019s important for us to understand all aspects of your situation. Now, have you spoken to any other attorneys about this case?\nCaller: No, I haven\u2019t. I\u2019ve been, like, hesitant because I didn\u2019t know what to do.\nIntake Specialist: That\u2019s understandable. Navigating these situations can be really confusing. I want to reassure you that we work on a contingency fee basis, which means we only get paid if you do.\nCaller: Oh, um, okay. That sounds good.\nIntake Specialist: Perfect! So just to recap, you were bitten by a pit bull at your friend\u2019s house in Atlanta on July 7th, 2021. You received stitches for a deep wound on your arm and underwent physical therapy afterwards. The dog\u2019s owner was apologetic and you exchanged contact information. You mentioned that they likely have homeowners insurance but you don\u2019t recall the name of the company just yet. Is there anything else you think I should know?\nCaller: Uh, no, I think that\u2019s it. I just hope we can, um, get this sorted out.\nIntake Specialist: I completely understand, and we\u2019re here to help you with that. I\u2019ll pass all this information along to one of our attorneys who will review it and get back to you soon. You\u2019ll be in good hands.\nCaller: Thank you, Brenda. I appreciate it.\nIntake Specialist: You\u2019re welcome! I hope you have a great rest of your day, and we\u2019ll be in touch soon.\nCaller: Okay, thanks. Bye!\nIntake Specialist: Bye!",
+  "expected": {
+    "summary": "On July 7th, 2021, the claimant was bitten by a pit bull at a friend's house in Atlanta. The dog owner is at fault for not controlling their dog, which had not shown aggression prior. The claimant sustained a deep wound to their arm, resulting in a scar and requiring physical therapy.",
+    "claimant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: Yeah, so, um, it was on July 7th, 2021, in Atlanta. I was, um, at a friend's house, and their dog just, like, came out of nowhere and bit me."
+    },
+    "claimant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "defendant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: The dog\u2019s owner was apologetic and you exchanged contact information."
+    },
+    "defendant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": "Caller: Um, yeah, I think they had insurance. I got the name of the company, but I can't remember it right now."
+    },
+    "injuries": [
+      {
+        "severity": "severe",
+        "injury_type": "dog bite",
+        "body_part": "arm",
+        "citation": "Caller: Yeah, I, uh, had to go to the hospital. They stitched up my arm. I mean, it was pretty deep."
+      }
+    ],
+    "treatments": [
+      {
+        "procedures_performed": "stitches and physical therapy",
+        "date": "2021-07-07",
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": null,
+        "doctor_name": null,
+        "citation": "Caller: I had to go to physical therapy for a few months because my arm, like, wouldn\u2019t move properly."
+      }
+    ]
+  }
+}

@@ -118,7 +118,7 @@ def process_intake(intake_id):
         if intake is None:
             return render_template("404.html"), 404
 
-        extracted = extract_intake_data(intake.raw_transcription)
+        extracted = extract_intake_data(intake.formatted_transcription or intake.raw_transcription)
 
         # Store summary
         intake.summary = extracted.get("summary")
@@ -137,22 +137,28 @@ def process_intake(intake_id):
         # Persist claimant
         claimant_data = extracted.get("claimant") or {}
         claimant = Party(**{k: claimant_data.get(k) for k in ("first_name", "last_name", "phone", "address", "occupation")})
+        claimant.citation = claimant_data.get("citation")
         db.add(claimant)
         db.flush()
         intake.claimant_id = claimant.id
 
         claimant_ins_data = extracted.get("claimant_insurance") or {}
-        db.add(InsurancePolicy(party_id=claimant.id, **{k: claimant_ins_data.get(k) for k in ("carrier", "policy_number", "coverage_type", "coverage_limit")}))
+        claimant_ins = InsurancePolicy(party_id=claimant.id, **{k: claimant_ins_data.get(k) for k in ("carrier", "policy_number", "coverage_type", "coverage_limit")})
+        claimant_ins.citation = claimant_ins_data.get("citation")
+        db.add(claimant_ins)
 
         # Persist defendant
         defendant_data = extracted.get("defendant") or {}
         defendant = Party(**{k: defendant_data.get(k) for k in ("first_name", "last_name", "phone", "address", "occupation")})
+        defendant.citation = defendant_data.get("citation")
         db.add(defendant)
         db.flush()
         intake.defendant_id = defendant.id
 
         defendant_ins_data = extracted.get("defendant_insurance") or {}
-        db.add(InsurancePolicy(party_id=defendant.id, **{k: defendant_ins_data.get(k) for k in ("carrier", "policy_number", "coverage_type", "coverage_limit")}))
+        defendant_ins = InsurancePolicy(party_id=defendant.id, **{k: defendant_ins_data.get(k) for k in ("carrier", "policy_number", "coverage_type", "coverage_limit")})
+        defendant_ins.citation = defendant_ins_data.get("citation")
+        db.add(defendant_ins)
 
         # Persist injuries
         injuries_data = extracted.get("injuries") or []
@@ -161,6 +167,7 @@ def process_intake(intake_id):
                 severity=injury_data.get("severity"),
                 injury_type=injury_data.get("injury_type"),
                 body_part=injury_data.get("body_part"),
+                citation=injury_data.get("citation"),
                 intake_id=intake_id
             )
             db.add(injury)
@@ -183,6 +190,7 @@ def process_intake(intake_id):
                 provider_phone=treatment_data.get("provider_phone"),
                 provider_entity_name=treatment_data.get("provider_entity_name"),
                 doctor_name=treatment_data.get("doctor_name"),
+                citation=treatment_data.get("citation"),
                 intake_id=intake_id
             )
             db.add(treatment)

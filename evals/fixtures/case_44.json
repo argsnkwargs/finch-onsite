@@ -1,0 +1,56 @@
+{
+  "intake_id": 44,
+  "input": "Intake Specialist: Hi there! Thank you for calling Morgan & Associates. My name is Brenda. How can I assist you today?\nCaller: Hi, um, I\u2019m calling about a dog bite incident that happened not too long ago.\nIntake Specialist: Oh no, I\u2019m really sorry to hear that. That sounds really distressing. Can you tell me a bit more about what happened?\nCaller: Yeah, it was on January 26th, I think. I was walking in my neighborhood in Phoenix. There was this, um, dog that just came running out of its yard and, uh, it bit me.\nIntake Specialist: That sounds really frightening. I'm glad you're okay. Can you describe the dog at all? Like, what breed it was or if it had any distinguishing features?\nCaller: Um, it was a medium-sized, uh, brown dog. I think it was a Labrador mix or something. It wasn\u2019t on a leash, and I\u2019m pretty sure it was just in the yard.\nIntake Specialist: I see. So, it sounds like the dog was not being properly contained. Did you have any interaction with the dog's owner or anyone else there at the time?\nCaller: Yeah, the owner came out right after it happened. I was pretty shaken up, and I think they were too. They apologized and, um, said they\u2019d take care of it.\nIntake Specialist: That\u2019s good that they acknowledged it, but did you happen to exchange any information with the owner, like their name or insurance details?\nCaller: Oh, um, yeah! They gave me their name, I think it was, uh, Mike, but I didn\u2019t get their last name. But, um, they told me they had insurance. I didn\u2019t ask for the details, though.\nIntake Specialist: That\u2019s okay! It\u2019s common in these situations. If you remember, do you know the name of their insurance company?\nCaller: Um, I think it was, uh, State Farm? Or something like that.\nIntake Specialist: Great! That\u2019s useful information. Now, can you tell me about your injuries? How did you feel right after the bite, and have you sought any medical attention?\nCaller: Well, at first, it was just, like, a sharp pain, and, um, I noticed it was bleeding a bit. I went to urgent care later that day because it was, uh, swelling up. They cleaned it and gave me some antibiotics.\nIntake Specialist: That makes sense. It\u2019s good that you got treatment. Have you had any follow-ups or ongoing issues since then?\nCaller: Yeah, I\u2019ve had, um, some pain, and it\u2019s still a bit sore. I\u2019m worried it might leave a scar or something.\nIntake Specialist: I understand your concern about that. Scarring can be a big issue with dog bites. Have you missed any work or had any other impacts on your daily life because of this?\nCaller: Um, I did miss a couple of days, but I\u2019m back to work now. It hasn\u2019t affected, like, my job too much, but it does hurt when I, um, try to lift things.\nIntake Specialist: I appreciate you sharing that. It sounds like it\u2019s been challenging. So, just to confirm, you don\u2019t have another attorney representing you in this matter, right?\nCaller: No, I don\u2019t. I\u2019m just trying to figure out what to do next.\nIntake Specialist: That\u2019s completely understandable. So, to summarize what we\u2019ve talked about: you were bitten by a dog on January 26th in Phoenix, the dog was a medium-sized brown dog, and the owner, Mike, has insurance with State Farm. You received medical attention for your injuries, and you\u2019re still experiencing some pain. Is that all correct?\nCaller: Yeah, that sounds right.\nIntake Specialist: Perfect! The next step is that I\u2019ll pass this information along to one of our attorneys, who will review your case and get back to you. They\u2019ll let you know if we can assist you further. Just so you know, we work on a contingency fee basis, which means you wouldn\u2019t owe us anything unless we recover compensation for you.\nCaller: Okay, that sounds fair. How long will it take for someone to get back to me?\nIntake Specialist: Generally, you can expect to hear from us within a few days. If you have any other questions in the meantime, feel free to reach out. Is there anything else I can help you with today?\nCaller: No, I think that covers everything. Thank you for your help!\nIntake Specialist: You\u2019re very welcome! I hope you feel better soon. I\u2019ll make sure to relay all this information, and someone will be in touch shortly. Have a great day!\nCaller: Thanks, Brenda. You too!",
+  "expected": {
+    "summary": "The incident was a dog bite that occurred on January 26th while the claimant was walking in their neighborhood in Phoenix. The dog owner, identified as Mike, is at fault for not properly containing the dog. The claimant suffered injuries including pain, bleeding, and swelling from the bite.",
+    "claimant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: Yeah, it was on January 26th, I think. I was walking in my neighborhood in Phoenix. There was this, um, dog that just came running out of its yard and, uh, it bit me."
+    },
+    "claimant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "defendant": {
+      "first_name": "Mike",
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: Oh, um, yeah! They gave me their name, I think it was, uh, Mike, but I didn\u2019t get their last name."
+    },
+    "defendant_insurance": {
+      "carrier": "State Farm",
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": "Caller: Um, I think it was, uh, State Farm? Or something like that."
+    },
+    "injuries": [
+      {
+        "severity": "moderate",
+        "injury_type": "dog bite",
+        "body_part": "arm",
+        "citation": "Caller: Well, at first, it was just, like, a sharp pain, and, um, I noticed it was bleeding a bit. I went to urgent care later that day because it was, uh, swelling up."
+      }
+    ],
+    "treatments": [
+      {
+        "procedures_performed": "wound cleaning and antibiotics administered",
+        "date": "2023-01-26",
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": "urgent care",
+        "doctor_name": null,
+        "citation": "Caller: I went to urgent care later that day because it was, uh, swelling up. They cleaned it and gave me some antibiotics."
+      }
+    ]
+  }
+}

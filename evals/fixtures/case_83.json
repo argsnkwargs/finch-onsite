@@ -1,0 +1,65 @@
+{
+  "intake_id": 83,
+  "input": "Intake Specialist: Hi there! Thank you for calling Morgan & Associates. My name is Carlos. How can I assist you today?\nCaller: Uh, hi. I\u2019m, um, calling about this incident I had, like, last year.\nIntake Specialist: Of course! I\u2019m here to help. Can you tell me a bit more about what happened?\nCaller: Yeah, so, um, I was using this product, like, a kitchen appliance, and it, um, malfunctioned.\nIntake Specialist: I see. That sounds frustrating. What kind of appliance was it, and what exactly happened when it malfunctioned?\nCaller: It was a blender, you know? I was, um, trying to blend some smoothies, and the, uh, lid wasn\u2019t on right or something. It, like, exploded everywhere, and I ended up, um, cutting my hand on the glass.\nIntake Specialist: Oh no! That sounds really painful. I\u2019m sorry to hear that. Did you need any medical treatment for your hand?\nCaller: Well, I, uh, didn't go right away. I thought it was, um, just a small cut, but it got worse, and then, like, I had to go to the clinic a few days later.\nIntake Specialist: I understand. So you experienced some delay in seeking medical treatment. Did they give you any specific diagnosis or treatment for the injury?\nCaller: Yeah, they, um, cleaned it up and put some stitches in. They said it was, like, a deep cut, but now it's, um, healing okay.\nIntake Specialist: That\u2019s good to hear that it\u2019s healing! Just to clarify, did you have any follow-up appointments after the stitches were taken out?\nCaller: No, I didn\u2019t need to go back. It, um, wasn't too bad after that.\nIntake Specialist: Got it. So, regarding the blender\u2014do you know if it was still under warranty or if there was a recall for that product?\nCaller: I, um, checked the warranty and it was still under it. I don\u2019t think there was a recall, though.\nIntake Specialist: Thank you for that information. Did you happen to contact the manufacturer or retailer about the incident?\nCaller: I tried calling them, but, um, they didn\u2019t really take me seriously. They said it was, like, my fault or something.\nIntake Specialist: That must have been frustrating. Did you happen to get any documentation or notes from your conversations with them?\nCaller: No, I, um, didn\u2019t think to keep that. I just got upset and hung up.\nIntake Specialist: That\u2019s understandable. So, it sounds like you were using the product as intended, but something went wrong. How would you describe the extent of the damage to your property, like the kitchen or anything else?\nCaller: Uh, well, the blender was, like, ruined, but I didn\u2019t really have any other damage. It was mostly just a mess everywhere.\nIntake Specialist: Got it. So, minimal property damage overall. Now, can I ask if you\u2019ve spoken to any other attorneys about this incident?\nCaller: No, I haven\u2019t, um, talked to anyone else yet.\nIntake Specialist: That\u2019s helpful to know. Now, about the blender, did you get any insurance information from the manufacturer or the place you bought it?\nCaller: No, I didn\u2019t ask for that. I wasn\u2019t sure if they\u2019d help me, you know?\nIntake Specialist: That's understandable. Sometimes it can feel daunting. Just to clarify, was there any other medical treatment required, like physical therapy or anything like that?\nCaller: No, just the stitches and, um, some cream for the cut.\nIntake Specialist: Okay, thanks for that detail. So, to summarize: you had an incident with a blender on March 17, 2022, in Chicago. You sustained a deep cut when it malfunctioned, leading to a delayed medical treatment where you received stitches. You haven\u2019t contacted any other attorneys or received insurance information from the manufacturer. Is there anything else you think I should know about your case?\nCaller: Um, I think that\u2019s pretty much it.\nIntake Specialist: Thank you for sharing all this information. What happens next is that I\u2019ll pass everything along to one of our attorneys, and they\u2019ll review it and get back to you. Do you have any questions about the process or anything else?\nCaller: No, I think I\u2019m good. Thanks for your help!\nIntake Specialist: You\u2019re very welcome! We\u2019ll be in touch soon. Take care!",
+  "expected": {
+    "summary": "The claimant experienced an incident with a blender that malfunctioned, causing it to explode and injure their hand. The manufacturer is at fault due to a product malfunction while the claimant was using it as intended. The injury was a deep cut requiring stitches and some delayed medical treatment.",
+    "claimant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: Yeah, so, um, I was using this product, like, a kitchen appliance, and it, um, malfunctioned."
+    },
+    "claimant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "defendant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: I tried calling them, but, um, they didn\u2019t really take me seriously. They said it was, like, my fault or something."
+    },
+    "defendant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "injuries": [
+      {
+        "severity": "moderate",
+        "injury_type": "cut",
+        "body_part": "hand",
+        "citation": "Caller: Yeah, they, um, cleaned it up and put some stitches in. They said it was, like, a deep cut, but now it's, um, healing okay."
+      }
+    ],
+    "treatments": [
+      {
+        "procedures_performed": "cleaned and stitched the cut",
+        "date": "2022-03-20",
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": "clinic",
+        "doctor_name": null,
+        "citation": "Caller: I had to go to the clinic a few days later."
+      },
+      {
+        "procedures_performed": "applied cream for the cut",
+        "date": null,
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": null,
+        "doctor_name": null,
+        "citation": "Intake Specialist: Just to clarify, was there any other medical treatment required, like physical therapy or anything like that? Caller: No, just the stitches and, um, some cream for the cut."
+      }
+    ]
+  }
+}

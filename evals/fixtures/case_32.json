@@ -1,0 +1,56 @@
+{
+  "intake_id": 32,
+  "input": "Intake Specialist: Hi there! Thank you for calling Morgan & Associates. My name is Alex. How can I assist you today?\nCaller: Uh, hi. I\u2019m, um, I\u2019m calling about a dog bite incident I had. It, uh, happened a while ago, I think in March of 2021.\nIntake Specialist: I\u2019m really sorry to hear about that. Dog bites can be quite serious. Can you tell me a bit more about what happened?\nCaller: Yeah, so, um, I was at this park in Seattle and, like, I was playing with my friends. And then, um, this dog just came out of nowhere and, uh, it bit me on the leg.\nIntake Specialist: That sounds really frightening. I can imagine that must have been quite painful. Do you remember what day in March it was?\nCaller: Uhm, I think it was the 26th? Yeah, it was the 26th.\nIntake Specialist: Got it, March 26th. And do you know what kind of dog it was? Was it on a leash at the time?\nCaller: I think it was a, um, a pit bull? I\u2019m not sure, but it was definitely a big dog. And, um, I don't think it was on a leash. It was just running around the park.\nIntake Specialist: I see. That might help establish liability. Was the owner present when the incident happened?\nCaller: Yeah, the owner was there. Um, I remember them saying something like, \u201cOh, he\u2019s friendly!\u201d But, uh, clearly he wasn\u2019t.\nIntake Specialist: That\u2019s really important to know. Did you happen to exchange any insurance information with the dog owner?\nCaller: Oh, um, I don\u2019t think so. I was, like, in shock or something, and I didn\u2019t even think about it.\nIntake Specialist: Totally understandable. It can be overwhelming in a moment like that. Do you remember if the owner mentioned having any insurance, like homeowner\u2019s or renter\u2019s insurance?\nCaller: Um, I think they might\u2019ve said something about insurance, but I, I don\u2019t remember the details.\nIntake Specialist: That\u2019s alright. We can work with what we have. Now, I\u2019d like to ask about your injuries. How did you feel immediately after the bite, and did you seek any medical attention?\nCaller: Yeah, it hurt a lot! I, um, went to the hospital later that day because it was bleeding. They gave me a tetanus shot and, um, cleaned the wound. I think they said it wasn\u2019t too deep.\nIntake Specialist: I\u2019m glad you got the care you needed. Did you have any follow-up appointments or ongoing treatment after that?\nCaller: No, not really. Just the one visit, I think. It, um, it hurt for a few days but then got better.\nIntake Specialist: That\u2019s good to hear it healed up. Were there any other damages, like lost wages or emotional distress, from the incident?\nCaller: Um, no, I wasn\u2019t working at the time. I was just, like, in school and stuff. I guess I was kinda scared of dogs after that, though.\nIntake Specialist: That makes sense. It\u2019s completely normal to feel that way after experiencing something traumatic. Just to confirm, do you currently have any other legal representation regarding this issue?\nCaller: No, no. I haven\u2019t talked to anyone else about it.\nIntake Specialist: Okay, great. So just to summarize what we\u2019ve discussed: the incident happened on March 26th, 2021, in Seattle, where you were bitten by a dog at a park. You didn\u2019t exchange insurance info with the owner, but they were present. You received medical attention for the bite, but no follow-up treatments were necessary. And you\u2019re not currently represented by another attorney.\nCaller: Yeah, that sounds right.\nIntake Specialist: Thank you for sharing all of that with me. I\u2019ll pass this information along to one of our attorneys, who will review it and get back to you. They might have some questions for you as well.\nCaller: Okay, that\u2019s cool.\nIntake Specialist: Just to let you know, we work on a contingency fee basis, so you won\u2019t have to pay anything unless we win your case. Do you have any questions about the process or anything else?\nCaller: Um, no, I think that\u2019s it for now. Thanks for your help!\nIntake Specialist: You\u2019re very welcome! Thank you for reaching out today. We\u2019ll be in touch soon. Take care!\nCaller: You too! Bye!\nIntake Specialist: Bye!",
+  "expected": {
+    "summary": "The caller was bitten by a dog at a park in Seattle on March 26th, 2021. The dog was a pit bull and was not on a leash during the incident. The caller received medical attention for the bite at the hospital but had no follow-up treatments.",
+    "claimant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": "student",
+      "citation": "Caller: Um, no, I wasn\u2019t working at the time. I was just, like, in school and stuff."
+    },
+    "claimant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "defendant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: Yeah, the owner was there."
+    },
+    "defendant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": "Caller: Um, I think they might\u2019ve said something about insurance, but I, I don\u2019t remember the details."
+    },
+    "injuries": [
+      {
+        "severity": "moderate",
+        "injury_type": "dog bite",
+        "body_part": "leg",
+        "citation": "Caller: Yeah, it hurt a lot! I, um, went to the hospital later that day because it was bleeding."
+      }
+    ],
+    "treatments": [
+      {
+        "procedures_performed": "tetanus shot and wound cleaning",
+        "date": "2021-03-26",
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": "hospital",
+        "doctor_name": null,
+        "citation": "Caller: They gave me a tetanus shot and, um, cleaned the wound."
+      }
+    ]
+  }
+}

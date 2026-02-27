@@ -1,0 +1,56 @@
+{
+  "intake_id": 97,
+  "input": "Intake Specialist: Hi there! Thank you for calling Morgan & Associates. My name is Alex. How can I assist you today?\nCaller: Hi, um, this is, uh, Jamie. I wanted to talk about a car accident I was in recently.\nIntake Specialist: Hi, Jamie! I'm really sorry to hear that you were in an accident. Can you tell me a little bit about what happened?\nCaller: Yeah, it was on November 14th, and I was driving in Chicago. I was, um, stopped at a red light when another car just, like, rear-ended me.\nIntake Specialist: That sounds really frustrating. Were you injured in the accident at all?\nCaller: Um, I think I might have some whiplash. My neck has been hurting since the accident, but I didn\u2019t go to the hospital or anything.\nIntake Specialist: I understand. It\u2019s good that you\u2019re aware of your symptoms, but I encourage you to see a doctor if you can. Just to get everything checked out. You mentioned the other driver hit you from behind\u2014was there anything unusual about the accident that you can recall, like weather conditions or traffic?\nCaller: Not really. It was a clear day, and traffic was, like, moderate. The other driver seemed kinda distracted, though. They didn\u2019t even hit the brakes until the last second.\nIntake Specialist: That makes sense. Distracted driving can definitely lead to accidents. Did you exchange insurance information with the other driver?\nCaller: Um, yeah, we did. They had their insurance card, but I didn\u2019t really look at it closely. I think the company was, uh, State Farm or something like that.\nIntake Specialist: Okay, that\u2019s helpful. Did you happen to get any details about their coverage or policy number?\nCaller: No, I just, like, took a picture of their insurance card, but I didn\u2019t write down any policy numbers. I wasn't really thinking straight at the time.\nIntake Specialist: That\u2019s completely understandable; accidents can be pretty overwhelming. You mentioned your neck pain\u2014have you noticed any other injuries or issues since the accident?\nCaller: Not really. Just the neck pain, but it\u2019s been, like, persistent. Sometimes it gets really stiff, and I can\u2019t turn my head properly.\nIntake Specialist: I\u2019m sorry to hear that. It\u2019s important to take care of those symptoms. Just to confirm, are you currently working with another attorney on this case?\nCaller: No, I\u2019m not. This is my first time reaching out about it.\nIntake Specialist: Got it. Since you\u2019re not currently represented, we can definitely help you explore your options. I want to make sure I have all the details correct. You were stopped at a red light when you were rear-ended, and the other driver seemed distracted. You\u2019ve got some ongoing neck pain but haven\u2019t seen a doctor yet, right?\nCaller: Yeah, that sounds about right.\nIntake Specialist: Thanks for confirming that. Now, regarding your vehicle, was there any damage to your car from the accident?\nCaller: Um, there was a little damage to the rear bumper, but it wasn\u2019t, like, super severe or anything. I think it\u2019ll just need a little touch-up.\nIntake Specialist: Okay, so minimal property damage. That\u2019s good to hear, but it\u2019s still important to document everything. Have you thought about getting a repair estimate for your car?\nCaller: I haven\u2019t done that yet. I was just, like, waiting to see how my neck feels before I deal with the car.\nIntake Specialist: That makes sense. Your health should be the priority. When you\u2019re ready, getting that estimate will be helpful for any potential claims. Just to clarify, do you have any medical insurance that might cover any future doctor visits if you decide to see someone about your neck?\nCaller: Yeah, I have insurance through my parents, so I think it should cover it.\nIntake Specialist: That\u2019s good to know. It\u2019s always helpful to have insurance when you need to see a doctor. As for the next steps, I\u2019ll compile all this information and pass it along to one of our attorneys who will review your case and get back to you.\nCaller: Okay, that sounds good. What happens after that?\nIntake Specialist: After the attorney reviews your case, they\u2019ll likely reach out to discuss your options, which could include sending a demand letter to the other driver\u2019s insurance company. They\u2019ll also help guide you through any medical evaluations you might need.\nCaller: Got it. And, um, what are your fees?\nIntake Specialist: Great question! We work on a contingency fee basis, which means we only get paid if you win your case or settle. There are no upfront fees for you.\nCaller: Oh, that\u2019s a relief. Thanks for explaining that.\nIntake Specialist: Absolutely! We want to make sure you feel comfortable. Is there anything else you\u2019d like to ask me about right now?\nCaller: Um, no, I think that covers it. I just really want to make sure I\u2019m handling this the right way.\nIntake Specialist: I completely understand, Jamie. You\u2019re doing the right thing by reaching out and getting information. I\u2019ll make sure to pass all this along to our attorney, and they\u2019ll be in touch soon. Can I get your best contact number to reach you?\nCaller: Yeah, it\u2019s 312-555-0199.\nIntake Specialist: Perfect! I have that down. Thank you for sharing that with me. I really appreciate your patience during this call. Is there anything else on your mind before we wrap up?\nCaller: No, I think I\u2019m good. Thank you for your help!\nIntake Specialist: You\u2019re welcome! It was my pleasure to assist you. We\u2019ll be in touch soon, and I hope you feel better soon. Take care!\nCaller: Thanks, you too! Bye!\nIntake Specialist: Bye!",
+  "expected": {
+    "summary": "On November 14th, Jamie was rear-ended while stopped at a red light in Chicago. The other driver appeared distracted and is at fault for the accident. Jamie is experiencing persistent neck pain due to whiplash from the incident.",
+    "claimant": {
+      "first_name": "Jamie",
+      "last_name": null,
+      "phone": "312-555-0199",
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: Hi, um, this is, uh, Jamie. I wanted to talk about a car accident I was in recently."
+    },
+    "claimant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": "Caller: Yeah, I have insurance through my parents, so I think it should cover it."
+    },
+    "defendant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: The other driver seemed kinda distracted, though. They didn\u2019t even hit the brakes until the last second."
+    },
+    "defendant_insurance": {
+      "carrier": "State Farm",
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": "Caller: Um, yeah, we did. They had their insurance card, but I didn\u2019t really look at it closely. I think the company was, uh, State Farm or something like that."
+    },
+    "injuries": [
+      {
+        "severity": "mild",
+        "injury_type": "whiplash",
+        "body_part": "neck",
+        "citation": "Caller: Um, I think I might have some whiplash. My neck has been hurting since the accident."
+      }
+    ],
+    "treatments": [
+      {
+        "procedures_performed": null,
+        "date": null,
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": null,
+        "doctor_name": null,
+        "citation": "Intake Specialist: I understand. It\u2019s good that you\u2019re aware of your symptoms, but I encourage you to see a doctor if you can."
+      }
+    ]
+  }
+}

@@ -13,6 +13,7 @@ class Party(Base):
     phone = Column(String)
     address = Column(String)
     occupation = Column(String)
+    citation = Column(Text)
 
     insurance_policies = relationship("InsurancePolicy", back_populates="party")
 
@@ -25,6 +26,7 @@ class InsurancePolicy(Base):
     policy_number = Column(String)
     coverage_type = Column(String)
     coverage_limit = Column(String)
+    citation = Column(Text)
     party_id = Column(Integer, ForeignKey("parties.id"))
 
     party = relationship("Party", back_populates="insurance_policies")
@@ -55,6 +57,7 @@ class Injury(Base):
     severity = Column(String)
     injury_type = Column(String)
     body_part = Column(String)
+    citation = Column(Text)
     intake_id = Column(Integer, ForeignKey("intakes.id"))
 
     intake = relationship("Intake", back_populates="injuries")
@@ -70,6 +73,7 @@ class Treatment(Base):
     provider_phone = Column(String)
     provider_entity_name = Column(String)
     doctor_name = Column(String)
+    citation = Column(Text)
     intake_id = Column(Integer, ForeignKey("intakes.id"))
 
     intake = relationship("Intake", back_populates="treatments")

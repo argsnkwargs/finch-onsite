@@ -1,0 +1,56 @@
+{
+  "intake_id": 37,
+  "input": "Intake Specialist: Hi there! Thank you for calling Morgan & Associates. My name is Brenda. How can I help you today?\nCaller: Hi, uh, my name is Jenna, and I, um, I think I might need some help with a dog bite case.\nIntake Specialist: Nice to meet you, Jenna. I\u2019m sorry to hear about the situation. Can you tell me a little more about what happened?\nCaller: Yeah, um, so this happened back in December, like, the first of December in 2021? I was walking in my neighborhood in Austin, Texas, and, um, this dog just came running out of a yard and, like, bit my leg.\nIntake Specialist: Oh no, that sounds really painful! I can imagine that must have been quite a shock. Do you remember what kind of dog it was?\nCaller: Um, I think it was a pit bull, but I\u2019m not, like, completely sure. It was big and kinda aggressive, for sure.\nIntake Specialist: That\u2019s definitely concerning. Did the owner of the dog come outside when the incident happened?\nCaller: Yeah, they did! I think they were pretty shocked too. Um, they said they were sorry and that the dog had never done anything like that before.\nIntake Specialist: I see. Did you manage to get any insurance information from the dog owner?\nCaller: Um, I think so. They gave me their name, but I can't remember it right now. They mentioned they had insurance, but I, um, didn\u2019t catch the name of the company.\nIntake Specialist: Not a problem! It happens. Did you happen to take any pictures of your injuries or the scene?\nCaller: Oh, yeah! I took a couple of pictures of my leg. It was pretty swollen and, uh, had some bite marks. I also took a picture of the dog, I think.\nIntake Specialist: That\u2019s great that you have evidence. It can really help with your case. How would you describe your injuries? Did you have to seek medical attention?\nCaller: Um, yeah, I went to the ER because it hurt a lot. They, like, cleaned the wound and gave me a tetanus shot, but, um, I didn't need stitches or anything.\nIntake Specialist: I\u2019m glad to hear that it wasn\u2019t more serious, but it sounds like it was still quite a painful experience. Have you had any ongoing issues since the incident, like pain or trouble moving your leg?\nCaller: Yeah, sometimes it still hurts, especially if I, um, walk a lot. I thought it would get better, but it\u2019s been hurting off and on since then.\nIntake Specialist: That sounds frustrating. Have you had any follow-up appointments with a doctor to check on your leg?\nCaller: No, I haven't really gone back since the ER. I kinda thought it would just heal on its own, but, um, maybe I should.\nIntake Specialist: It might be a good idea to check in with a doctor just to be sure. Now, regarding the insurance, did the dog owner say anything about how their insurance might handle the situation?\nCaller: Not really. They just, um, apologized again and said they would take care of it, but I don\u2019t think I got any details.\nIntake Specialist: Understood. It can be tough to get all the information in the moment. Just to clarify, have you talked to any other attorneys about this?\nCaller: No, I haven\u2019t. I\u2019m kinda, like, just trying to figure out what to do next.\nIntake Specialist: That\u2019s perfectly okay! We\u2019re here to help you through this process. So, just to summarize, you were bitten by a dog in Austin on December 1st, 2021. You sought medical attention at the ER, and you have some ongoing pain in your leg. You spoke briefly with the dog owner, who mentioned insurance but didn't provide the details. Does that sound right?\nCaller: Yeah, that sounds about right.\nIntake Specialist: Great! What will happen next is I\u2019ll pass this information to one of our attorneys. They\u2019ll review the details, and then we\u2019ll reach out to you to discuss your options. Also, just so you know, we work on a contingency fee basis, so if we take your case, you won\u2019t owe us anything unless we recover money for you.\nCaller: Okay, that\u2019s good to know. Thank you!\nIntake Specialist: You\u2019re welcome! Is there anything else you\u2019d like to ask me while we\u2019re on the phone?\nCaller: Um, no, I think that\u2019s it for now. Thanks for your help, Brenda!\nIntake Specialist: Of course, Jenna! I hope you feel better soon, and we\u2019ll be in touch once the attorney has had a chance to review your case. Have a great day!\nCaller: You too! Bye!\nIntake Specialist: Bye!",
+  "expected": {
+    "summary": "Jenna was bitten by a dog while walking in her neighborhood in Austin, Texas, on December 1, 2021. The pit bull's owner was present and apologized for the incident, indicating the dog had never behaved like that before. Jenna sought medical attention at the ER for her leg injury, which has resulted in ongoing pain.",
+    "claimant": {
+      "first_name": "Jenna",
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: Yeah, um, so this happened back in December, like, the first of December in 2021? I was walking in my neighborhood in Austin, Texas, and, um, this dog just came running out of a yard and, like, bit my leg."
+    },
+    "claimant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "defendant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Intake Specialist: Did the owner of the dog come outside when the incident happened? Caller: Yeah, they did! I think they were pretty shocked too. Um, they said they were sorry and that the dog had never done anything like that before."
+    },
+    "defendant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": "Intake Specialist: Did you manage to get any insurance information from the dog owner? Caller: Um, I think so. They gave me their name, but I can't remember it right now. They mentioned they had insurance, but I, um, didn\u2019t catch the name of the company."
+    },
+    "injuries": [
+      {
+        "severity": "moderate",
+        "injury_type": "dog bite",
+        "body_part": "leg",
+        "citation": "Caller: Oh, yeah! I took a couple of pictures of my leg. It was pretty swollen and, uh, had some bite marks."
+      }
+    ],
+    "treatments": [
+      {
+        "procedures_performed": "cleaned the wound, tetanus shot",
+        "date": "2021-12-01",
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": "ER",
+        "doctor_name": null,
+        "citation": "Caller: Um, yeah, I went to the ER because it hurt a lot. They, like, cleaned the wound and gave me a tetanus shot, but, um, I didn't need stitches or anything."
+      }
+    ]
+  }
+}

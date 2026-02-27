@@ -242,6 +242,19 @@ hr { border: none; border-top: 1px solid #f0f0f0; margin: 0.75rem 0; }
 /* Empty note */
 .empty-note { color: #888; font-size: 0.9rem; }
 
+/* Citation blockquote */
+.citation {
+  margin: 0.75rem 0 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid #d1d5db;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #6b7280;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
 /* Status form */
 .status-form { display: inline-block; }
 .status-select {

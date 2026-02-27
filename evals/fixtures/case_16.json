@@ -1,0 +1,56 @@
+{
+  "intake_id": 16,
+  "input": "Intake Specialist: Hi there! This is Alex from Morgan & Associates. How can I help you today?\nCaller: Um, hi. I, uh, I think I need some help with, like, a dog bite case?\nIntake Specialist: I'm really sorry to hear that. I can definitely help you with that. Can you tell me a bit more about what happened?\nCaller: Right, um, it was, like, on July 27th, 2020. I was walking in the park, and this dog just, like, ran up to me. It wasn't on a leash or anything, and then it, um, bit my leg.\nIntake Specialist: That sounds really painful. I\u2019m sorry you went through that. Was the dog, like, owned by someone nearby, or was it just a stray?\nCaller: No, um, it had an owner. I think they were, like, sitting on a bench or something. The dog, uh, ran over to me without them, I guess.\nIntake Specialist: Did you get a chance to talk to the owner after the incident?\nCaller: Yeah, I did. They, um, they seemed a bit nervous, but they said they would, like, take care of the vet bills or whatever. I didn\u2019t get their insurance info, though.\nIntake Specialist: I see. Did you manage to get the name of the dog owner or any contact information?\nCaller: Uh, I think their name was, um, like, Sarah? I\u2019m not sure about the last name, though. But I have their phone number.\nIntake Specialist: That\u2019s helpful. Have you, um, received any medical treatment for your injuries?\nCaller: Yeah, I went to the hospital, and they, like, cleaned the bite and gave me some antibiotics. I have, um, a scar now, and it still hurts sometimes.\nIntake Specialist: I'm really sorry to hear that. Scars can be tough, especially when they affect your daily life. Have you documented those medical visits or, like, any ongoing pain?\nCaller: Yes, I have all the, um, paperwork from the hospital. They gave me a bunch of stuff to take home.\nIntake Specialist: Great, having that documentation will be important. Um, can I ask if you have any pictures of the injury or the area where it happened?\nCaller: Yeah, I took some pictures, like, right after it happened. I think I still have them on my phone.\nIntake Specialist: That\u2019s good to know. So, just to clarify, do you have any other representation for this case or, like, have you spoken to another attorney?\nCaller: No, I haven\u2019t talked to anyone else about it. I, um, wasn\u2019t sure what to do.\nIntake Specialist: Totally understandable. I'm glad you reached out. So, you mentioned the owner said they would cover vet bills. Did they give you any information about their insurance or, like, if they had homeowner's coverage?\nCaller: Uh, no, they didn\u2019t mention anything about insurance. I just, um, assumed they had something since they said they\u2019d help.\nIntake Specialist: Got it. It\u2019s common for owners to have some sort of coverage, but we\u2019ll need to follow up on that. And, um, how do you feel about the owner's liability in this situation? Do you think they were responsible for not having the dog leashed?\nCaller: Yeah, I mean, I think they should\u2019ve had it on a leash. It was, like, a public park, you know? So, um, I feel like they should be accountable.\nIntake Specialist: That makes sense. Liability can sometimes be tricky, but it sounds like there\u2019s a case for it. Now, I want to ask about your damages. Besides the medical expenses, have you experienced, like, any emotional distress or had to miss work?\nCaller: Um, I didn't miss work, but I'm, like, really anxious about dogs now. Like, I don't like going to the park anymore, which is, um, kinda hard since I used to go all the time.\nIntake Specialist: That\u2019s understandable, and it can have a real impact on your quality of life. So, just to summarize what we\u2019ve talked about: You were bitten by a dog in a park in Seattle on July 27, 2020. You received medical treatment, have documentation, and took pictures of the injury. The dog owner seemed willing to help but didn't provide insurance information. You feel the owner was responsible for the dog's behavior, and you have some emotional distress from the incident.\nCaller: Yeah, that sounds right.\nIntake Specialist: Great! I\u2019ll pass this information along to one of our attorneys who will review it and get back to you. They\u2019ll be able to provide you with more details on how we can assist you moving forward.\nCaller: Okay, um, thank you! I really appreciate it.\nIntake Specialist: Of course! If you have any other questions in the meantime, don\u2019t hesitate to reach out. Take care, and we'll be in touch soon!\nCaller: Thanks, Alex. Bye.\nIntake Specialist: Bye!",
+  "expected": {
+    "summary": "The claimant was bitten by a dog that ran up to them in a park. The dog owner, Sarah, is at fault for not having the dog leashed. The claimant has a scar from the injury and experiences anxiety about dogs now.",
+    "claimant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: I, um, I think I need some help with, like, a dog bite case? Caller: Right, um, it was, like, on July 27th, 2020. I was walking in the park, and this dog just, like, ran up to me."
+    },
+    "claimant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "defendant": {
+      "first_name": "Sarah",
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: Uh, I think their name was, um, like, Sarah? I\u2019m not sure about the last name, though."
+    },
+    "defendant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": "Intake Specialist: Did they give you any information about their insurance or, like, if they had homeowner's coverage? Caller: Uh, no, they didn\u2019t mention anything about insurance."
+    },
+    "injuries": [
+      {
+        "severity": "moderate",
+        "injury_type": "dog bite",
+        "body_part": "leg",
+        "citation": "Caller: I went to the hospital, and they, like, cleaned the bite and gave me some antibiotics. I have, um, a scar now, and it still hurts sometimes."
+      }
+    ],
+    "treatments": [
+      {
+        "procedures_performed": "cleaned the bite and gave antibiotics",
+        "date": "2020-07-27",
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": "hospital",
+        "doctor_name": null,
+        "citation": "Caller: Yeah, I went to the hospital, and they, like, cleaned the bite and gave me some antibiotics."
+      }
+    ]
+  }
+}

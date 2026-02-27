@@ -48,6 +48,9 @@
       <div class="field-row"><dt>Address</dt><dd>{{ claimant.address or '—' }}</dd></div>
       <div class="field-row"><dt>Occupation</dt><dd>{{ claimant.occupation or '—' }}</dd></div>
     </dl>
+    {% if claimant.citation %}
+    <blockquote class="citation">{{ claimant.citation }}</blockquote>
+    {% endif %}
     {% else %}
     <p class="empty-note">Not yet identified.</p>
     {% endif %}
@@ -63,6 +66,9 @@
       <div class="field-row"><dt>Address</dt><dd>{{ defendant.address or '—' }}</dd></div>
       <div class="field-row"><dt>Occupation</dt><dd>{{ defendant.occupation or '—' }}</dd></div>
     </dl>
+    {% if defendant.citation %}
+    <blockquote class="citation">{{ defendant.citation }}</blockquote>
+    {% endif %}
     {% else %}
     <p class="empty-note">Not yet identified.</p>
     {% endif %}
@@ -80,6 +86,9 @@
         <div class="field-row"><dt>Coverage Limit</dt><dd>{{ policy.coverage_limit or '—' }}</dd></div>
         <div class="field-row"><dt>Party ID</dt><dd>{{ policy.party_id or '—' }}</dd></div>
       </dl>
+      {% if policy.citation %}
+      <blockquote class="citation">{{ policy.citation }}</blockquote>
+      {% endif %}
       {% if not loop.last %}<hr>{% endif %}
       {% endfor %}
     {% else %}
@@ -96,6 +105,9 @@
         <div class="field-row"><dt>Type</dt><dd>{{ injury.injury_type or '—' }}</dd></div>
         <div class="field-row"><dt>Body Part</dt><dd>{{ injury.body_part or '—' }}</dd></div>
       </dl>
+      {% if injury.citation %}
+      <blockquote class="citation">{{ injury.citation }}</blockquote>
+      {% endif %}
       {% if not loop.last %}<hr>{% endif %}
       {% endfor %}
     {% else %}
@@ -115,6 +127,9 @@
         <div class="field-row"><dt>Provider Entity</dt><dd>{{ treatment.provider_entity_name or '—' }}</dd></div>
         <div class="field-row"><dt>Doctor Name</dt><dd>{{ treatment.doctor_name or '—' }}</dd></div>
       </dl>
+      {% if treatment.citation %}
+      <blockquote class="citation">{{ treatment.citation }}</blockquote>
+      {% endif %}
       {% if not loop.last %}<hr>{% endif %}
       {% endfor %}
     {% else %}

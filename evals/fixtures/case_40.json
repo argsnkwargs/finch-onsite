@@ -1,0 +1,80 @@
+{
+  "intake_id": 40,
+  "input": "Intake Specialist: Good afternoon! Thanks for calling Morgan & Associates. My name is Carlos. How can I assist you today?\nCaller: Hi, um, I wanted to talk about an accident I had at a friend's house.\nIntake Specialist: Of course! I\u2019m really sorry to hear that. Can you tell me a bit more about what happened?\nCaller: Yeah, it was on May 27th, 2024. I was at my friend\u2019s place in Miami, and I slipped on some wet tiles in their bathroom.\nIntake Specialist: That sounds painful! Were there any warning signs, like a wet floor sign, or was it just kind of unexpected?\nCaller: No, there was nothing. I didn't even see it coming. I just lost my footing and fell hard.\nIntake Specialist: Ouch! I can imagine that must have hurt a lot. Did you end up getting medical treatment?\nCaller: Yes, I did. I went to the emergency room right after. They said I had a concussion and some pretty bad bruises. I was out of work for a couple of weeks too.\nIntake Specialist: I'm really sorry to hear that. It sounds like you went through quite a bit. Did you have to follow up with any doctors after the ER visit?\nCaller: Yeah, I went to a neurologist for a while to check on the concussion. I also had physical therapy for my back\u2014it's still kinda sore.\nIntake Specialist: That\u2019s tough. Physical therapy can be a long process. Do you know if your friend had any homeowner's insurance that might cover this incident?\nCaller: Uh, I think so. I didn\u2019t get the details, though. They mentioned something about it, but I didn\u2019t really catch the name of the insurance company.\nIntake Specialist: It\u2019s okay! It\u2019s pretty common to forget those details in the moment. Did you exchange insurance information with your friend or get any documentation about the accident?\nCaller: No, we didn\u2019t exchange info. I just kind of assumed they would handle it since it was their place.\nIntake Specialist: That makes sense. Just to clarify, do you have any other representation for this situation, or have you spoken to any other attorneys?\nCaller: No, I haven\u2019t talked to anyone else yet.\nIntake Specialist: Great, that makes things a bit easier. Now, regarding the injuries, aside from the concussion and the bruises, have you experienced any other issues, like missed time from work or ongoing medical expenses?\nCaller: Yeah, like I said, I missed about two weeks of work. I\u2019m still getting physical therapy, and that\u2019s adding up. I also had to buy some pain medication.\nIntake Specialist: Understood. It sounds like you\u2019ve been dealing with a lot of medical expenses. Have you kept any records or receipts for those treatments?\nCaller: Yes, I have everything documented. I made sure to keep track of the bills and stuff.\nIntake Specialist: That\u2019s really important. Keeping thorough records can help a lot down the line. Just to touch on the incident again, do you feel there was any negligence on your friend's part, like not maintaining the bathroom properly?\nCaller: Yeah, I think so. I mean, the tiles were really slippery, and they should\u2019ve known better to put down a mat or something.\nIntake Specialist: That definitely sounds like a concern. It\u2019s important to establish liability in these cases. Now that we have a clearer picture, I\u2019ll pass this information along to one of our attorneys, who will review it and get back to you.\nCaller: That sounds good. What should I expect next?\nIntake Specialist: You can expect a call from one of our attorneys within the next few days. They\u2019ll discuss your situation in more detail and help you understand your options moving forward. Also, we work on a contingency fee basis, which means you won\u2019t have to pay anything upfront. We only get paid if you do.\nCaller: That\u2019s reassuring, thank you.\nIntake Specialist: You\u2019re welcome! Is there anything else you\u2019d like to ask while I have you on the line?\nCaller: No, I think that covers everything for now. I appreciate your help!\nIntake Specialist: I'm glad to hear that! Just to recap: you had an accident at your friend's house on May 27th, you slipped on wet tiles, suffered a concussion and bruises, and missed some work. You haven\u2019t spoken to any other attorneys, and you have documentation of your medical expenses. I\u2019ll make sure all this information gets to our attorney, and they\u2019ll reach out to you soon.\nCaller: Perfect, thank you again!\nIntake Specialist: You\u2019re very welcome! Take care, and I hope you feel better soon. Goodbye!\nCaller: Bye!",
+  "expected": {
+    "summary": "On May 27th, 2024, the claimant slipped on wet tiles at a friend's house in Miami. The friend is at fault due to negligence in maintaining a safe environment. The claimant suffered a concussion and bruises, resulting in missed work and ongoing medical expenses.",
+    "claimant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: Yeah, it was on May 27th, 2024. I was at my friend\u2019s place in Miami, and I slipped on some wet tiles in their bathroom."
+    },
+    "claimant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "defendant": {
+      "first_name": null,
+      "last_name": null,
+      "phone": null,
+      "address": null,
+      "occupation": null,
+      "citation": "Caller: I mean, the tiles were really slippery, and they should\u2019ve known better to put down a mat or something."
+    },
+    "defendant_insurance": {
+      "carrier": null,
+      "policy_number": null,
+      "coverage_type": null,
+      "coverage_limit": null,
+      "citation": null
+    },
+    "injuries": [
+      {
+        "severity": "moderate",
+        "injury_type": "concussion",
+        "body_part": "head",
+        "citation": "Caller: Yes, I did. I went to the emergency room right after. They said I had a concussion and some pretty bad bruises."
+      },
+      {
+        "severity": "mild",
+        "injury_type": "bruises",
+        "body_part": "various",
+        "citation": "Caller: Yes, I did. I went to the emergency room right after. They said I had a concussion and some pretty bad bruises."
+      }
+    ],
+    "treatments": [
+      {
+        "procedures_performed": "emergency room treatment",
+        "date": "2024-05-27",
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": null,
+        "doctor_name": null,
+        "citation": "Caller: Yes, I did. I went to the emergency room right after."
+      },
+      {
+        "procedures_performed": "neurological follow-up",
+        "date": null,
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": null,
+        "doctor_name": "neurologist",
+        "citation": "Caller: Yeah, I went to a neurologist for a while to check on the concussion."
+      },
+      {
+        "procedures_performed": "physical therapy",
+        "date": null,
+        "provider_address": null,
+        "provider_phone": null,
+        "provider_entity_name": null,
+        "doctor_name": null,
+        "citation": "Caller: I also had physical therapy for my back\u2014it's still kinda sore."
+      }
+    ]
+  }
+}

@@ -105,6 +105,35 @@ setup.sh             # Creates venv and installs deps
 - `provider_address`, `provider_phone`, `provider_entity_name`, `doctor_name` — varchar
 - `intake_id` — FK → `intakes.id`
 
+## Eval harness (`evals/`)
+
+```
+evals/
+  sample_fixtures.py   # One-time: samples up to 3 intakes from DB → writes fixture JSONs
+  run_evals.py         # Repeatable scorer: loads fixtures, calls OpenAI, reports pass rates
+  fixtures/            # Auto-created; one case_<id>.json per sampled intake
+```
+
+**Fixture format** (`evals/fixtures/case_<id>.json`):
+- `input` — formatted_transcription (or raw fallback)
+- `expected` — what the current prompt returned at sample time; edit manually to correct ground truth
+
+**Scoring (23 dimensions per fixture):**
+
+| Type | Fields | Rule |
+|---|---|---|
+| Scalar strings | claimant/defendant × {first_name, last_name, phone, address, occupation} + both `*_insurance` × {carrier, policy_number, coverage_type, coverage_limit} = **18 fields** | Normalize (lowercase+strip) → exact match; both null = pass |
+| Summary | `summary` | Pass if actual has exactly **3 non-empty lines** |
+| Injuries | `injuries` | **Count match** + **`(injury_type, body_part)` set match** |
+| Treatments | `treatments` | **Count match** + **date set match** (ISO string) |
+
+**Workflow:**
+```bash
+python evals/sample_fixtures.py   # bootstrap fixtures (one-time per set)
+python evals/run_evals.py         # score current prompt against fixtures
+# edit fixtures/case_*.json to correct wrong `expected` values → re-run
+```
+
 ## Running locally
 ```bash
 ./setup.sh
