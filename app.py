@@ -1,9 +1,26 @@
-from flask import Flask, render_template, request, redirect, url_for
+import json
+from flask import Flask, render_template, request, redirect, url_for, flash
 from database import SessionLocal, init_db
 from models import Intake
 from openai_service import extract_intake_data
 
+
+def parse_concatenated_json(text):
+    decoder = json.JSONDecoder()
+    idx = 0
+    objects = []
+    while idx < len(text):
+        while idx < len(text) and text[idx].isspace():
+            idx += 1
+        if idx >= len(text):
+            break
+        obj, end = decoder.raw_decode(text, idx)
+        objects.append(obj)
+        idx = end
+    return objects
+
 app = Flask(__name__)
+app.secret_key = "finch-dev-secret"
 
 
 @app.route("/")
@@ -53,6 +70,45 @@ def intake_detail(intake_id):
 
     structured_data = extract_intake_data(intake.raw_transcription)
     return render_template("intake_detail.html", intake=intake, structured_data=structured_data)
+
+
+@app.route("/intakes/upload", methods=["GET"])
+def upload_intakes_form():
+    return render_template("upload_intakes.html")
+
+
+@app.route("/intakes/upload", methods=["POST"])
+def upload_intakes():
+    raw_text = None
+
+    uploaded_file = request.files.get("json_file")
+    if uploaded_file and uploaded_file.filename:
+        raw_text = uploaded_file.read().decode("utf-8")
+    else:
+        raw_text = request.form.get("json_text", "").strip()
+
+    if not raw_text:
+        return render_template("upload_intakes.html", error="No JSON provided.")
+
+    try:
+        objects = parse_concatenated_json(raw_text)
+    except json.JSONDecodeError as e:
+        return render_template("upload_intakes.html", error=f"Invalid JSON: {e}")
+
+    if not objects:
+        return render_template("upload_intakes.html", error="No objects found in input.")
+
+    db = SessionLocal()
+    try:
+        for obj in objects:
+            intake = Intake(raw_transcription=json.dumps(obj))
+            db.add(intake)
+        db.commit()
+    finally:
+        db.close()
+
+    flash(f"{len(objects)} transcription(s) uploaded successfully.")
+    return redirect(url_for("index"))
 
 
 if __name__ == "__main__":

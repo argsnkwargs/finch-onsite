@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Bulk Upload Intakes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Bulk Upload Intakes</h1>
+  <p>Upload a file containing concatenated JSON objects <code>{"..."}{"..."}</code> — one record will be created per object.</p>
+</div>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('upload_intakes') }}" enctype="multipart/form-data" class="intake-form">
+  <div class="form-group">
+    <label for="json_file">JSON File</label>
+    <input type="file" id="json_file" name="json_file" accept=".json,.txt" />
+  </div>
+
+  <div class="form-group">
+    <label for="json_text">Or paste JSON directly</label>
+    <textarea
+      id="json_text"
+      name="json_text"
+      rows="12"
+      placeholder='{"field": "value"}{"field": "value"}...'
+    ></textarea>
+  </div>
+
+  <div class="form-actions">
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary">Upload</button>
+  </div>
+</form>
+{% endblock %}

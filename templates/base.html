@@ -10,11 +10,18 @@
   <header>
     <nav>
       <a href="{{ url_for('index') }}" class="nav-brand">Intake Manager</a>
-      <a href="{{ url_for('new_intake') }}" class="btn btn-primary">+ New Intake</a>
+      <a href="{{ url_for('upload_intakes_form') }}" class="btn btn-primary">Upload Intakes</a>
     </nav>
   </header>
 
   <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
     {% block content %}{% endblock %}
   </main>
 
