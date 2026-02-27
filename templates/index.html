@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}All Intakes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Intakes</h1>
+</div>
+
+{% if intakes %}
+<table class="intake-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Date Received</th>
+      <th>Transcription Preview</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for intake in intakes %}
+    <tr>
+      <td>{{ intake.id }}</td>
+      <td>{{ intake.created_at.strftime('%b %d, %Y %I:%M %p') }}</td>
+      <td class="truncated">{{ intake.raw_transcription[:120] }}{% if intake.raw_transcription|length > 120 %}…{% endif %}</td>
+      <td>
+        <a href="{{ url_for('intake_detail', intake_id=intake.id) }}" class="btn btn-sm">View</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+  <p>No intakes yet.</p>
+  <a href="{{ url_for('new_intake') }}" class="btn btn-primary">Submit your first intake</a>
+</div>
+{% endif %}
+{% endblock %}
