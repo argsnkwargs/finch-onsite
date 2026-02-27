@@ -35,6 +35,8 @@ class Intake(Base):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     raw_transcription = Column(Text, nullable=False)
+    formatted_transcription = Column(Text)
+    summary = Column(Text)  # 3-line case summary
     status = Column(String, nullable=False, default="pending")  # pending | approved | rejected
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     claimant_id = Column(Integer, ForeignKey("parties.id"))

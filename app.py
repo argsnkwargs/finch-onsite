@@ -5,6 +5,7 @@ from datetime import datetime
 from database import SessionLocal, init_db
 from models import Intake, Party, InsurancePolicy, Injury, Treatment
 from openai_service import extract_intake_data
+from transcription_service import format_transcription
 
 
 def parse_concatenated_json(text):
@@ -48,7 +49,8 @@ def create_intake():
 
     db = SessionLocal()
     try:
-        intake = Intake(raw_transcription=raw_transcription)
+        formatted = format_transcription(raw_transcription)
+        intake = Intake(raw_transcription=raw_transcription, formatted_transcription=formatted)
         db.add(intake)
         db.commit()
         db.refresh(intake)
@@ -96,6 +98,9 @@ def process_intake(intake_id):
             return render_template("404.html"), 404
 
         extracted = extract_intake_data(intake.raw_transcription)
+
+        # Store summary
+        intake.summary = extracted.get("summary")
 
         # Wipe existing party + insurance + injuries + treatments data linked to this intake
         for party_id in [intake.claimant_id, intake.defendant_id]:
@@ -199,7 +204,9 @@ def upload_intakes():
     db = SessionLocal()
     try:
         for obj in objects:
-            intake = Intake(raw_transcription=json.dumps(obj))
+            raw = json.dumps(obj)
+            formatted = format_transcription(raw)
+            intake = Intake(raw_transcription=raw, formatted_transcription=formatted)
             db.add(intake)
         db.commit()
     finally:

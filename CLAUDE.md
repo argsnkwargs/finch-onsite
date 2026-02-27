@@ -12,14 +12,15 @@ A web app for a personal injury law firm. It accepts bulk intake transcriptions,
 ## Project structure
 ```
 app.py               # Flask app, all routes
-models.py            # Party, InsurancePolicy, Intake SQLAlchemy models
+models.py            # Party, InsurancePolicy, Intake, Injury, Treatment SQLAlchemy models
 database.py          # SQLite engine, SessionLocal, init_db()
 openai_service.py    # extract_intake_data() — real OpenAI call, returns structured dict
+transcription_service.py # format_transcription() — converts raw JSON to {Speaker}: {Text} format
 templates/
   base.html          # Layout shell (nav: "Upload Intakes" button + flash messages)
   index.html         # List all intakes (View + Process buttons per row)
   new_intake.html    # Form to paste single transcription (not linked in nav)
-  intake_detail.html # 7 cards: Intake, Claimant, Defendant, Insurance, Injuries, Treatments, Raw Transcription
+  intake_detail.html # 9 cards: Intake, Claimant, Defendant, Insurance, Injuries, Treatments, Formatted + Raw Transcription
   upload_intakes.html # Bulk upload form (file or paste)
 static/style.css     # Minimal styling
 requirements.txt
@@ -33,7 +34,7 @@ setup.sh             # Creates venv and installs deps
 | GET | `/` | List all intakes (View + Process buttons per row) |
 | GET | `/intakes/new` | Form to paste single raw transcription |
 | POST | `/intakes` | Save single intake, redirect to detail |
-| GET | `/intakes/<id>` | View intake detail — 7 cards, no OpenAI call |
+| GET | `/intakes/<id>` | View intake detail — 9 cards, no OpenAI call |
 | POST | `/intakes/<id>/process` | Extract via OpenAI, wipe + repersist party/insurance, redirect to detail |
 | GET | `/intakes/upload` | Bulk upload form |
 | POST | `/intakes/upload` | Parse concatenated JSON objects, save each as an Intake row |
@@ -43,6 +44,14 @@ setup.sh             # Creates venv and installs deps
 - Parsed with `parse_concatenated_json()` in `app.py` using `json.JSONDecoder.raw_decode()`
 - Each object is serialized as a JSON string and stored as `raw_transcription`
 - No extraction triggered on upload; redirects to index with a flash count
+
+## Transcription formatting
+- `transcription_service.format_transcription(raw)` converts raw JSON transcriptions to readable {Speaker}: {Text} format
+- Handles JSON arrays and concatenated JSON objects
+- Supports common field names: `speaker`/`Speaker`, `text`/`Text`, `message`/`Message`, etc.
+- Stores formatted version in `formatted_transcription` field on intake creation/upload
+- Falls back to raw text if JSON parsing fails
+- Displayed first on intake detail page for easy reading
 
 ## OpenAI integration
 - `openai_service.extract_intake_data(transcription)` sends transcription to `gpt-4o-mini` with JSON mode
@@ -74,6 +83,7 @@ setup.sh             # Creates venv and installs deps
 **`intakes`**
 - `id` — integer PK
 - `raw_transcription` — text
+- `formatted_transcription` — text (formatted as {Speaker}: {Text} per line)
 - `status` — varchar, default `pending` (`pending` | `approved` | `rejected`), set by lawyers
 - `created_at` — datetime
 - `claimant_id` — FK → `parties.id`

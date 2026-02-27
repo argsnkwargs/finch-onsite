@@ -11,6 +11,15 @@
 <div class="detail-layout">
 
   <section class="card">
+    <h2>Case Summary</h2>
+    {% if intake.summary %}
+    <pre class="summary-text">{{ intake.summary }}</pre>
+    {% else %}
+    <p class="empty-note">No summary available. Process this intake to extract a summary.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
     <h2>Intake</h2>
     <dl class="field-list">
       <div class="field-row"><dt>ID</dt><dd>{{ intake.id }}</dd></div>
@@ -105,9 +114,9 @@
     {% endif %}
   </section>
 
-  <section class="card">
-    <h2>Raw Transcription</h2>
-    <pre class="transcription-text">{{ intake.raw_transcription }}</pre>
+  <section class="card full-width">
+    <h2>Formatted Transcription</h2>
+    <pre class="transcription-text">{{ intake.formatted_transcription or intake.raw_transcription }}</pre>
   </section>
 
 </div>
