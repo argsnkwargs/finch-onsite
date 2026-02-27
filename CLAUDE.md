@@ -1,12 +1,12 @@
 # Finch — Personal Injury Intake App
 
 ## What this is
-A demo web app for a personal injury law firm. It accepts raw intake transcriptions, stores them in a database, and will use OpenAI to extract structured fields from each one.
+A web app for a personal injury law firm. It accepts bulk intake transcriptions, stores them, uses OpenAI to extract structured fields, and persists party/insurance data to the database.
 
 ## Stack
 - **Backend**: Flask + Jinja2 (server-rendered HTML)
 - **Database**: SQLite via SQLAlchemy (`intakes.db`)
-- **AI**: OpenAI Python SDK (extraction is stubbed — real prompt TBD)
+- **AI**: OpenAI Python SDK (`gpt-4o-mini`, JSON mode)
 - **Config**: python-dotenv
 
 ## Project structure
@@ -14,7 +14,7 @@ A demo web app for a personal injury law firm. It accepts raw intake transcripti
 app.py               # Flask app, all routes
 models.py            # Party, InsurancePolicy, Intake SQLAlchemy models
 database.py          # SQLite engine, SessionLocal, init_db()
-openai_service.py    # extract_intake_data() — real OpenAI call, logs response, returns None for all fields
+openai_service.py    # extract_intake_data() — real OpenAI call, returns structured dict
 templates/
   base.html          # Layout shell (nav: "Upload Intakes" button + flash messages)
   index.html         # List all intakes (View + Process buttons per row)
@@ -30,25 +30,33 @@ setup.sh             # Creates venv and installs deps
 ## Routes
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/` | List all intakes (with View + Process buttons per row) |
+| GET | `/` | List all intakes (View + Process buttons per row) |
 | GET | `/intakes/new` | Form to paste single raw transcription |
 | POST | `/intakes` | Save single intake, redirect to detail |
-| GET | `/intakes/<id>` | View raw transcription only (no OpenAI call) |
-| POST | `/intakes/<id>/process` | Send raw transcription to OpenAI, log response, redirect to index |
+| GET | `/intakes/<id>` | View intake detail — 5 cards, no OpenAI call |
+| POST | `/intakes/<id>/process` | Extract via OpenAI, wipe + repersist party/insurance, redirect to detail |
 | GET | `/intakes/upload` | Bulk upload form |
 | POST | `/intakes/upload` | Parse concatenated JSON objects, save each as an Intake row |
 
 ## Bulk upload
 - Accepts a file upload or pasted text containing concatenated JSON objects: `{...}{...}...`
 - Parsed with `parse_concatenated_json()` in `app.py` using `json.JSONDecoder.raw_decode()`
-- Each object is serialized back to a JSON string and stored as `raw_transcription`
-- No extraction is triggered on upload; redirects to index with a flash count
+- Each object is serialized as a JSON string and stored as `raw_transcription`
+- No extraction triggered on upload; redirects to index with a flash count
 
 ## OpenAI integration
-- `openai_service.py` makes a real `gpt-4o-mini` call with the raw transcription as the user message
-- Response is logged via `logger.info` — nothing is stored or returned yet
-- Only triggered explicitly via `POST /intakes/<id>/process` ("Process" button on index)
-- "View" does NOT call OpenAI
+- `openai_service.extract_intake_data(transcription)` sends transcription to `gpt-4o-mini` with JSON mode
+- System prompt instructs extraction of claimant, defendant, claimant_insurance, defendant_insurance
+- Logs the transcription before sending, and logs raw + parsed response
+- Returns dict with keys: `claimant`, `claimant_insurance`, `defendant`, `defendant_insurance`
+- Intake `status` is NOT extracted by OpenAI — set manually by lawyers
+
+## Process flow (`POST /intakes/<id>/process`)
+1. Call OpenAI to extract structured data
+2. Delete existing insurance policies and Party records linked to the intake
+3. Null out `claimant_id` / `defendant_id` on the intake and flush
+4. Create new `Party` + `InsurancePolicy` rows for claimant and defendant
+5. Update `intake.claimant_id` and `intake.defendant_id`, commit
 
 ## Data model
 
@@ -64,7 +72,7 @@ setup.sh             # Creates venv and installs deps
 **`intakes`**
 - `id` — integer PK
 - `raw_transcription` — text
-- `status` — varchar, default `pending` (`pending` | `approved` | `rejected`)
+- `status` — varchar, default `pending` (`pending` | `approved` | `rejected`), set by lawyers
 - `created_at` — datetime
 - `claimant_id` — FK → `parties.id`
 - `defendant_id` — FK → `parties.id`
@@ -73,13 +81,10 @@ setup.sh             # Creates venv and installs deps
 ```bash
 ./setup.sh
 source .venv/bin/activate
-cp .env.example .env  # add OPENAI_API_KEY when ready
+cp .env.example .env  # add OPENAI_API_KEY
 python app.py
 ```
 App runs on **http://localhost:5001** (port 5000 conflicts with macOS AirPlay Receiver).
-
-## OpenAI extraction (prompt TBD)
-`openai_service.extract_intake_data()` makes a real API call but the prompt is a placeholder (raw transcription sent as-is). Structured fields are not yet parsed from the response — all return `None`. Real prompt + schema to be defined.
 
 ## Environment
 ```

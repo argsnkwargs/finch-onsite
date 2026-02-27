@@ -1,7 +1,7 @@
 import json
 from flask import Flask, render_template, request, redirect, url_for, flash
 from database import SessionLocal, init_db
-from models import Intake
+from models import Intake, Party, InsurancePolicy
 from openai_service import extract_intake_data
 
 
@@ -87,15 +87,47 @@ def process_intake(intake_id):
     db = SessionLocal()
     try:
         intake = db.get(Intake, intake_id)
+        if intake is None:
+            return render_template("404.html"), 404
+
+        extracted = extract_intake_data(intake.raw_transcription)
+
+        # Wipe existing party + insurance data linked to this intake
+        for party_id in [intake.claimant_id, intake.defendant_id]:
+            if party_id:
+                db.query(InsurancePolicy).filter_by(party_id=party_id).delete()
+                db.query(Party).filter_by(id=party_id).delete()
+        intake.claimant_id = None
+        intake.defendant_id = None
+        db.flush()
+
+        # Persist claimant
+        claimant_data = extracted.get("claimant") or {}
+        claimant = Party(**{k: claimant_data.get(k) for k in ("first_name", "last_name", "phone", "address", "occupation")})
+        db.add(claimant)
+        db.flush()
+        intake.claimant_id = claimant.id
+
+        claimant_ins_data = extracted.get("claimant_insurance") or {}
+        db.add(InsurancePolicy(party_id=claimant.id, **{k: claimant_ins_data.get(k) for k in ("carrier", "policy_number", "coverage_type", "coverage_limit")}))
+
+        # Persist defendant
+        defendant_data = extracted.get("defendant") or {}
+        defendant = Party(**{k: defendant_data.get(k) for k in ("first_name", "last_name", "phone", "address", "occupation")})
+        db.add(defendant)
+        db.flush()
+        intake.defendant_id = defendant.id
+
+        defendant_ins_data = extracted.get("defendant_insurance") or {}
+        db.add(InsurancePolicy(party_id=defendant.id, **{k: defendant_ins_data.get(k) for k in ("carrier", "policy_number", "coverage_type", "coverage_limit")}))
+
+        db.add(intake)
+        db.commit()
     finally:
         db.close()
 
-    if intake is None:
-        return render_template("404.html"), 404
-
-    extract_intake_data(intake.raw_transcription)
-    flash(f"Intake #{intake_id} processed — see server logs for OpenAI response.")
-    return redirect(url_for("index"))
+    flash(f"Intake #{intake_id} processed and saved.")
+    return redirect(url_for("intake_detail", intake_id=intake_id))
 
 
 @app.route("/intakes/upload", methods=["GET"])
