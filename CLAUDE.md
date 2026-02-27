@@ -20,7 +20,7 @@ templates/
   base.html          # Layout shell (nav: "Upload Intakes" button + flash messages)
   index.html         # List all intakes (View + Process buttons per row)
   new_intake.html    # Form to paste single transcription (not linked in nav)
-  intake_detail.html # 9 cards: Intake, Claimant, Defendant, Insurance, Injuries, Treatments, Formatted + Raw Transcription
+  intake_detail.html # Case Summary + Intake, Claimant, Defendant, Insurance, Injuries, Treatments, Formatted Transcription
   upload_intakes.html # Bulk upload form (file or paste)
 static/style.css     # Minimal styling
 requirements.txt
@@ -34,8 +34,9 @@ setup.sh             # Creates venv and installs deps
 | GET | `/` | List all intakes (View + Process buttons per row) |
 | GET | `/intakes/new` | Form to paste single raw transcription |
 | POST | `/intakes` | Save single intake, redirect to detail |
-| GET | `/intakes/<id>` | View intake detail — 9 cards, no OpenAI call |
-| POST | `/intakes/<id>/process` | Extract via OpenAI, wipe + repersist party/insurance, redirect to detail |
+| GET | `/intakes/<id>` | View intake detail — cards for summary, intake, parties, insurance, injuries, treatments, formatted transcription |
+| POST | `/intakes/<id>/process` | Extract via OpenAI, wipe + repersist party/insurance/summary, redirect to detail |
+| POST | `/intakes/<id>/status` | Update intake status (pending/approved/rejected), redirect to detail |
 | GET | `/intakes/upload` | Bulk upload form |
 | POST | `/intakes/upload` | Parse concatenated JSON objects, save each as an Intake row |
 
@@ -55,19 +56,21 @@ setup.sh             # Creates venv and installs deps
 
 ## OpenAI integration
 - `openai_service.extract_intake_data(transcription)` sends transcription to `gpt-4o-mini` with JSON mode
-- System prompt instructs extraction of claimant, defendant, claimant_insurance, defendant_insurance, injuries, treatments
+- System prompt instructs extraction of summary, claimant, defendant, claimant_insurance, defendant_insurance, injuries, treatments
+- Summary: 3-line case overview (Line 1: incident description, Line 2: who is at fault with reason, Line 3: key consequences)
 - Logs the transcription before sending, and logs raw + parsed response
-- Returns dict with keys: `claimant`, `claimant_insurance`, `defendant`, `defendant_insurance`, `injuries[]`, `treatments[]`
-- Intake `status` is NOT extracted by OpenAI — set manually by lawyers
+- Returns dict with keys: `summary`, `claimant`, `claimant_insurance`, `defendant`, `defendant_insurance`, `injuries[]`, `treatments[]`
+- Intake `status` is NOT extracted by OpenAI — set manually by lawyers via dropdown
 
 ## Process flow (`POST /intakes/<id>/process`)
-1. Call OpenAI to extract structured data
-2. Delete existing insurance policies, Party records, Injuries, and Treatments linked to the intake
-3. Null out `claimant_id` / `defendant_id` on the intake and flush
-4. Create new `Party` + `InsurancePolicy` rows for claimant and defendant
-5. Create new `Injury` rows for each extracted injury
-6. Create new `Treatment` rows for each extracted treatment (parse date from ISO 8601)
-7. Update `intake.claimant_id` and `intake.defendant_id`, commit
+1. Call OpenAI to extract structured data (summary, parties, insurance, injuries, treatments)
+2. Store extracted summary on the intake
+3. Delete existing insurance policies, Party records, Injuries, and Treatments linked to the intake
+4. Null out `claimant_id` / `defendant_id` on the intake and flush
+5. Create new `Party` + `InsurancePolicy` rows for claimant and defendant
+6. Create new `Injury` rows for each extracted injury
+7. Create new `Treatment` rows for each extracted treatment (parse date from ISO 8601)
+8. Update `intake.claimant_id` and `intake.defendant_id`, commit
 
 ## Data model
 
@@ -84,7 +87,8 @@ setup.sh             # Creates venv and installs deps
 - `id` — integer PK
 - `raw_transcription` — text
 - `formatted_transcription` — text (formatted as {Speaker}: {Text} per line)
-- `status` — varchar, default `pending` (`pending` | `approved` | `rejected`), set by lawyers
+- `summary` — text (3-line case summary: incident, fault, consequences)
+- `status` — varchar, default `pending` (`pending` | `approved` | `rejected`), set by lawyers via dropdown
 - `created_at` — datetime
 - `claimant_id` — FK → `parties.id`
 - `defendant_id` — FK → `parties.id`

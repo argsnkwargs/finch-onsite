@@ -89,6 +89,27 @@ def intake_detail(intake_id):
     )
 
 
+@app.route("/intakes/<int:intake_id>/status", methods=["POST"])
+def update_intake_status(intake_id):
+    status = request.form.get("status", "").strip()
+    if status not in ["pending", "approved", "rejected"]:
+        flash("Invalid status.", "error")
+        return redirect(url_for("intake_detail", intake_id=intake_id))
+
+    db = SessionLocal()
+    try:
+        intake = db.get(Intake, intake_id)
+        if intake is None:
+            return render_template("404.html"), 404
+        intake.status = status
+        db.commit()
+        flash(f"Intake #{intake_id} marked as {status}.")
+    finally:
+        db.close()
+
+    return redirect(url_for("intake_detail", intake_id=intake_id))
+
+
 @app.route("/intakes/<int:intake_id>/process", methods=["POST"])
 def process_intake(intake_id):
     db = SessionLocal()

@@ -4,13 +4,22 @@
 
 {% block content %}
 <div class="page-header">
-  <h1>Intake #{{ intake.id }}</h1>
+  <div class="header-top">
+    <h1>Intake #{{ intake.id }}</h1>
+    <form method="POST" action="{{ url_for('update_intake_status', intake_id=intake.id) }}" class="status-form">
+      <select name="status" class="status-select" onchange="this.form.submit()">
+        <option value="pending" {% if intake.status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="approved" {% if intake.status == 'approved' %}selected{% endif %}>Approved</option>
+        <option value="rejected" {% if intake.status == 'rejected' %}selected{% endif %}>Rejected</option>
+      </select>
+    </form>
+  </div>
   <p class="meta">Received {{ intake.created_at.strftime('%B %d, %Y at %I:%M %p') }}</p>
 </div>
 
 <div class="detail-layout">
 
-  <section class="card">
+  <section class="card full-width">
     <h2>Case Summary</h2>
     {% if intake.summary %}
     <pre class="summary-text">{{ intake.summary }}</pre>
@@ -23,7 +32,6 @@
     <h2>Intake</h2>
     <dl class="field-list">
       <div class="field-row"><dt>ID</dt><dd>{{ intake.id }}</dd></div>
-      <div class="field-row"><dt>Status</dt><dd>{{ intake.status | capitalize }}</dd></div>
       <div class="field-row"><dt>Created At</dt><dd>{{ intake.created_at.strftime('%B %d, %Y at %I:%M %p') }}</dd></div>
       <div class="field-row"><dt>Claimant ID</dt><dd>{{ intake.claimant_id or '—' }}</dd></div>
       <div class="field-row"><dt>Defendant ID</dt><dd>{{ intake.defendant_id or '—' }}</dd></div>
