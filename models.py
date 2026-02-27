@@ -42,3 +42,32 @@ class Intake(Base):
 
     claimant = relationship("Party", foreign_keys=[claimant_id])
     defendant = relationship("Party", foreign_keys=[defendant_id])
+    injuries = relationship("Injury", back_populates="intake")
+    treatments = relationship("Treatment", back_populates="intake")
+
+
+class Injury(Base):
+    __tablename__ = "injuries"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    severity = Column(String)
+    injury_type = Column(String)
+    body_part = Column(String)
+    intake_id = Column(Integer, ForeignKey("intakes.id"))
+
+    intake = relationship("Intake", back_populates="injuries")
+
+
+class Treatment(Base):
+    __tablename__ = "treatments"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    procedures_performed = Column(Text)
+    date = Column(DateTime)
+    provider_address = Column(String)
+    provider_phone = Column(String)
+    provider_entity_name = Column(String)
+    doctor_name = Column(String)
+    intake_id = Column(Integer, ForeignKey("intakes.id"))
+
+    intake = relationship("Intake", back_populates="treatments")

@@ -41,6 +41,23 @@ Given a raw intake transcription, extract structured information and return it a
     "coverage_type": string | null,
     "coverage_limit": string | null
   },
+  "injuries": [
+    {
+      "severity": string | null,
+      "injury_type": string | null,
+      "body_part": string | null
+    }
+  ],
+  "treatments": [
+    {
+      "procedures_performed": string | null,
+      "date": string (ISO 8601 format) | null,
+      "provider_address": string | null,
+      "provider_phone": string | null,
+      "provider_entity_name": string | null,
+      "doctor_name": string | null
+    }
+  ]
 }
 
 Rules:
@@ -48,6 +65,8 @@ Rules:
 - The defendant is the at-fault party.
 - Extract phone numbers in the format they appear in the transcription.
 - Extract addresses as a single string.
+- For injuries, extract all distinct injuries mentioned. Severity should be descriptive (e.g., "severe", "moderate", "mild") or null if not specified.
+- For treatments, extract all procedures and medical interventions mentioned. Include provider details and dates when available. Format dates as ISO 8601 (YYYY-MM-DD).
 - Return only the JSON object with no additional commentary.
 """.strip()
 

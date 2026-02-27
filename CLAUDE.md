@@ -19,7 +19,7 @@ templates/
   base.html          # Layout shell (nav: "Upload Intakes" button + flash messages)
   index.html         # List all intakes (View + Process buttons per row)
   new_intake.html    # Form to paste single transcription (not linked in nav)
-  intake_detail.html # 5 cards: Intake, Claimant, Defendant, Insurance, Raw Transcription
+  intake_detail.html # 7 cards: Intake, Claimant, Defendant, Insurance, Injuries, Treatments, Raw Transcription
   upload_intakes.html # Bulk upload form (file or paste)
 static/style.css     # Minimal styling
 requirements.txt
@@ -33,7 +33,7 @@ setup.sh             # Creates venv and installs deps
 | GET | `/` | List all intakes (View + Process buttons per row) |
 | GET | `/intakes/new` | Form to paste single raw transcription |
 | POST | `/intakes` | Save single intake, redirect to detail |
-| GET | `/intakes/<id>` | View intake detail — 5 cards, no OpenAI call |
+| GET | `/intakes/<id>` | View intake detail — 7 cards, no OpenAI call |
 | POST | `/intakes/<id>/process` | Extract via OpenAI, wipe + repersist party/insurance, redirect to detail |
 | GET | `/intakes/upload` | Bulk upload form |
 | POST | `/intakes/upload` | Parse concatenated JSON objects, save each as an Intake row |
@@ -46,17 +46,19 @@ setup.sh             # Creates venv and installs deps
 
 ## OpenAI integration
 - `openai_service.extract_intake_data(transcription)` sends transcription to `gpt-4o-mini` with JSON mode
-- System prompt instructs extraction of claimant, defendant, claimant_insurance, defendant_insurance
+- System prompt instructs extraction of claimant, defendant, claimant_insurance, defendant_insurance, injuries, treatments
 - Logs the transcription before sending, and logs raw + parsed response
-- Returns dict with keys: `claimant`, `claimant_insurance`, `defendant`, `defendant_insurance`
+- Returns dict with keys: `claimant`, `claimant_insurance`, `defendant`, `defendant_insurance`, `injuries[]`, `treatments[]`
 - Intake `status` is NOT extracted by OpenAI — set manually by lawyers
 
 ## Process flow (`POST /intakes/<id>/process`)
 1. Call OpenAI to extract structured data
-2. Delete existing insurance policies and Party records linked to the intake
+2. Delete existing insurance policies, Party records, Injuries, and Treatments linked to the intake
 3. Null out `claimant_id` / `defendant_id` on the intake and flush
 4. Create new `Party` + `InsurancePolicy` rows for claimant and defendant
-5. Update `intake.claimant_id` and `intake.defendant_id`, commit
+5. Create new `Injury` rows for each extracted injury
+6. Create new `Treatment` rows for each extracted treatment (parse date from ISO 8601)
+7. Update `intake.claimant_id` and `intake.defendant_id`, commit
 
 ## Data model
 
@@ -76,6 +78,18 @@ setup.sh             # Creates venv and installs deps
 - `created_at` — datetime
 - `claimant_id` — FK → `parties.id`
 - `defendant_id` — FK → `parties.id`
+
+**`injuries`**
+- `id` — integer PK
+- `severity`, `injury_type`, `body_part` — varchar
+- `intake_id` — FK → `intakes.id`
+
+**`treatments`**
+- `id` — integer PK
+- `procedures_performed` — text
+- `date` — datetime
+- `provider_address`, `provider_phone`, `provider_entity_name`, `doctor_name` — varchar
+- `intake_id` — FK → `intakes.id`
 
 ## Running locally
 ```bash

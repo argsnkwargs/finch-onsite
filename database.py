@@ -17,5 +17,5 @@ def get_db():
 
 
 def init_db():
-    from models import Party, InsurancePolicy, Intake  # noqa: F401 — ensures models are registered
+    from models import Party, InsurancePolicy, Intake, Injury, Treatment  # noqa: F401 — ensures models are registered
     Base.metadata.create_all(bind=engine)

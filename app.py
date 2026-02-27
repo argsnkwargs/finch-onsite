@@ -1,7 +1,9 @@
 import json
 from flask import Flask, render_template, request, redirect, url_for, flash
+from sqlalchemy.orm import joinedload
+from datetime import datetime
 from database import SessionLocal, init_db
-from models import Intake, Party, InsurancePolicy
+from models import Intake, Party, InsurancePolicy, Injury, Treatment
 from openai_service import extract_intake_data
 
 
@@ -61,7 +63,10 @@ def create_intake():
 def intake_detail(intake_id):
     db = SessionLocal()
     try:
-        intake = db.get(Intake, intake_id)
+        intake = db.query(Intake).options(
+            joinedload(Intake.injuries),
+            joinedload(Intake.treatments)
+        ).filter(Intake.id == intake_id).first()
         if intake is None:
             return render_template("404.html"), 404
 
@@ -92,11 +97,13 @@ def process_intake(intake_id):
 
         extracted = extract_intake_data(intake.raw_transcription)
 
-        # Wipe existing party + insurance data linked to this intake
+        # Wipe existing party + insurance + injuries + treatments data linked to this intake
         for party_id in [intake.claimant_id, intake.defendant_id]:
             if party_id:
                 db.query(InsurancePolicy).filter_by(party_id=party_id).delete()
                 db.query(Party).filter_by(id=party_id).delete()
+        db.query(Injury).filter_by(intake_id=intake_id).delete()
+        db.query(Treatment).filter_by(intake_id=intake_id).delete()
         intake.claimant_id = None
         intake.defendant_id = None
         db.flush()
@@ -120,6 +127,39 @@ def process_intake(intake_id):
 
         defendant_ins_data = extracted.get("defendant_insurance") or {}
         db.add(InsurancePolicy(party_id=defendant.id, **{k: defendant_ins_data.get(k) for k in ("carrier", "policy_number", "coverage_type", "coverage_limit")}))
+
+        # Persist injuries
+        injuries_data = extracted.get("injuries") or []
+        for injury_data in injuries_data:
+            injury = Injury(
+                severity=injury_data.get("severity"),
+                injury_type=injury_data.get("injury_type"),
+                body_part=injury_data.get("body_part"),
+                intake_id=intake_id
+            )
+            db.add(injury)
+
+        # Persist treatments
+        treatments_data = extracted.get("treatments") or []
+        for treatment_data in treatments_data:
+            date_str = treatment_data.get("date")
+            treatment_date = None
+            if date_str:
+                try:
+                    treatment_date = datetime.fromisoformat(date_str)
+                except (ValueError, TypeError):
+                    treatment_date = None
+
+            treatment = Treatment(
+                procedures_performed=treatment_data.get("procedures_performed"),
+                date=treatment_date,
+                provider_address=treatment_data.get("provider_address"),
+                provider_phone=treatment_data.get("provider_phone"),
+                provider_entity_name=treatment_data.get("provider_entity_name"),
+                doctor_name=treatment_data.get("doctor_name"),
+                intake_id=intake_id
+            )
+            db.add(treatment)
 
         db.add(intake)
         db.commit()

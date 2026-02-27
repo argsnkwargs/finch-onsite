@@ -71,6 +71,41 @@
   </section>
 
   <section class="card">
+    <h2>Injuries</h2>
+    {% if intake.injuries %}
+      {% for injury in intake.injuries %}
+      <dl class="field-list">
+        <div class="field-row"><dt>Severity</dt><dd>{{ injury.severity or '—' }}</dd></div>
+        <div class="field-row"><dt>Type</dt><dd>{{ injury.injury_type or '—' }}</dd></div>
+        <div class="field-row"><dt>Body Part</dt><dd>{{ injury.body_part or '—' }}</dd></div>
+      </dl>
+      {% if not loop.last %}<hr>{% endif %}
+      {% endfor %}
+    {% else %}
+    <p class="empty-note">No injuries recorded.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Treatments</h2>
+    {% if intake.treatments %}
+      {% for treatment in intake.treatments %}
+      <dl class="field-list">
+        <div class="field-row"><dt>Procedures</dt><dd>{{ treatment.procedures_performed or '—' }}</dd></div>
+        <div class="field-row"><dt>Date</dt><dd>{{ treatment.date.strftime('%B %d, %Y') if treatment.date else '—' }}</dd></div>
+        <div class="field-row"><dt>Provider Address</dt><dd>{{ treatment.provider_address or '—' }}</dd></div>
+        <div class="field-row"><dt>Provider Phone</dt><dd>{{ treatment.provider_phone or '—' }}</dd></div>
+        <div class="field-row"><dt>Provider Entity</dt><dd>{{ treatment.provider_entity_name or '—' }}</dd></div>
+        <div class="field-row"><dt>Doctor Name</dt><dd>{{ treatment.doctor_name or '—' }}</dd></div>
+      </dl>
+      {% if not loop.last %}<hr>{% endif %}
+      {% endfor %}
+    {% else %}
+    <p class="empty-note">No treatments recorded.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
     <h2>Raw Transcription</h2>
     <pre class="transcription-text">{{ intake.raw_transcription }}</pre>
   </section>
