@@ -1,21 +1,22 @@
 import os
+import logging
+from openai import OpenAI
 from dotenv import load_dotenv
 
 load_dotenv()
 
+logger = logging.getLogger(__name__)
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
 
 def extract_intake_data(transcription: str) -> dict:
-    """
-    Extract structured fields from a raw intake transcription using OpenAI.
-
-    Stub implementation — returns None for all fields.
-    Replace with real OpenAI call once prompt + schema are finalized.
-    """
-    # TODO: Replace stub with actual OpenAI call
-    # api_key = os.getenv("OPENAI_API_KEY")
-    # client = openai.OpenAI(api_key=api_key)
-    # response = client.chat.completions.create(...)
-
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "user", "content": transcription},
+        ],
+    )
+    logger.info("OpenAI response: %s", response)
     return {
         "claimant_name": None,
         "claimant_phone": None,

@@ -11,53 +11,6 @@
 <div class="detail-layout">
 
   <section class="card">
-    <h2>Structured Fields</h2>
-    <p class="stub-notice">Extracted via OpenAI (stub — all fields pending real prompt)</p>
-    <dl class="field-list">
-      <div class="field-row">
-        <dt>Claimant Name</dt>
-        <dd>{{ structured_data.claimant_name or '—' }}</dd>
-      </div>
-      <div class="field-row">
-        <dt>Phone</dt>
-        <dd>{{ structured_data.claimant_phone or '—' }}</dd>
-      </div>
-      <div class="field-row">
-        <dt>Email</dt>
-        <dd>{{ structured_data.claimant_email or '—' }}</dd>
-      </div>
-      <div class="field-row">
-        <dt>Incident Date</dt>
-        <dd>{{ structured_data.incident_date or '—' }}</dd>
-      </div>
-      <div class="field-row">
-        <dt>Incident Location</dt>
-        <dd>{{ structured_data.incident_location or '—' }}</dd>
-      </div>
-      <div class="field-row">
-        <dt>Incident Description</dt>
-        <dd>{{ structured_data.incident_description or '—' }}</dd>
-      </div>
-      <div class="field-row">
-        <dt>Injuries</dt>
-        <dd>{{ structured_data.injuries or '—' }}</dd>
-      </div>
-      <div class="field-row">
-        <dt>Medical Treatment</dt>
-        <dd>{{ structured_data.medical_treatment or '—' }}</dd>
-      </div>
-      <div class="field-row">
-        <dt>Insurance Info</dt>
-        <dd>{{ structured_data.insurance_info or '—' }}</dd>
-      </div>
-      <div class="field-row">
-        <dt>At-Fault Party</dt>
-        <dd>{{ structured_data.at_fault_party or '—' }}</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section class="card">
     <h2>Raw Transcription</h2>
     <pre class="transcription-text">{{ intake.raw_transcription }}</pre>
   </section>

@@ -68,8 +68,23 @@ def intake_detail(intake_id):
     if intake is None:
         return render_template("404.html"), 404
 
-    structured_data = extract_intake_data(intake.raw_transcription)
-    return render_template("intake_detail.html", intake=intake, structured_data=structured_data)
+    return render_template("intake_detail.html", intake=intake)
+
+
+@app.route("/intakes/<int:intake_id>/process", methods=["POST"])
+def process_intake(intake_id):
+    db = SessionLocal()
+    try:
+        intake = db.get(Intake, intake_id)
+    finally:
+        db.close()
+
+    if intake is None:
+        return render_template("404.html"), 404
+
+    extract_intake_data(intake.raw_transcription)
+    flash(f"Intake #{intake_id} processed — see server logs for OpenAI response.")
+    return redirect(url_for("index"))
 
 
 @app.route("/intakes/upload", methods=["GET"])
@@ -112,5 +127,7 @@ def upload_intakes():
 
 
 if __name__ == "__main__":
+    import logging
+    logging.basicConfig(level=logging.INFO)
     init_db()
     app.run(debug=True, port=5001)

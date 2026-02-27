@@ -25,6 +25,9 @@
       <td class="truncated">{{ intake.raw_transcription[:120] }}{% if intake.raw_transcription|length > 120 %}…{% endif %}</td>
       <td>
         <a href="{{ url_for('intake_detail', intake_id=intake.id) }}" class="btn btn-sm">View</a>
+        <form method="POST" action="{{ url_for('process_intake', intake_id=intake.id) }}" style="display:inline;">
+          <button type="submit" class="btn btn-sm">Process</button>
+        </form>
       </td>
     </tr>
     {% endfor %}

@@ -30,10 +30,11 @@ setup.sh             # Creates venv and installs deps
 ## Routes
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/` | List all intakes |
+| GET | `/` | List all intakes (with View + Process buttons per row) |
 | GET | `/intakes/new` | Form to paste single raw transcription |
 | POST | `/intakes` | Save single intake, redirect to detail |
-| GET | `/intakes/<id>` | View intake + OpenAI-extracted fields |
+| GET | `/intakes/<id>` | View raw transcription only (no OpenAI call) |
+| POST | `/intakes/<id>/process` | Send raw transcription to OpenAI, log response, redirect to index |
 | GET | `/intakes/upload` | Bulk upload form |
 | POST | `/intakes/upload` | Parse concatenated JSON objects, save each as an Intake row |
 
@@ -42,6 +43,12 @@ setup.sh             # Creates venv and installs deps
 - Parsed with `parse_concatenated_json()` in `app.py` using `json.JSONDecoder.raw_decode()`
 - Each object is serialized back to a JSON string and stored as `raw_transcription`
 - No extraction is triggered on upload; redirects to index with a flash count
+
+## OpenAI integration
+- `openai_service.py` makes a real `gpt-4o-mini` call with the raw transcription as the user message
+- Response is logged via `logger.info` — nothing is stored or returned yet
+- Only triggered explicitly via `POST /intakes/<id>/process` ("Process" button on index)
+- "View" does NOT call OpenAI
 
 ## Data model
 **`intakes` table**
@@ -60,13 +67,8 @@ python app.py
 ```
 App runs on **http://localhost:5001** (port 5000 conflicts with macOS AirPlay Receiver).
 
-## OpenAI extraction (stub)
-`openai_service.py` returns a dict with `None` for all fields:
-`claimant_name`, `claimant_phone`, `claimant_email`, `incident_date`,
-`incident_location`, `incident_description`, `injuries`, `medical_treatment`,
-`insurance_info`, `at_fault_party`
-
-Real prompt + schema to be defined. Wire up in `extract_intake_data()`.
+## OpenAI extraction (prompt TBD)
+`openai_service.extract_intake_data()` makes a real API call but the prompt is a placeholder (raw transcription sent as-is). Structured fields are not yet parsed from the response — all return `None`. Real prompt + schema to be defined.
 
 ## Environment
 ```
